@@ -68,6 +68,8 @@ export interface Settings {
   knownLanguages: string[];
   buttonPosition: ButtonPosition;
   buttonVisibility: ButtonVisibility;
+  /** Always show the extension's post translate button, even when the instance has its own. */
+  forcePluginTranslation: boolean;
   presentationMode: PresentationMode;
   decorationStyle: DecorationStyle;
   /** Engine fallback order. */
@@ -89,6 +91,7 @@ export const DEFAULT_SETTINGS: Settings = {
   knownLanguages: [],
   buttonPosition: 'below',
   buttonVisibility: 'language',
+  forcePluginTranslation: false,
   presentationMode: 'replace',
   decorationStyle: 'line',
   engineOrder: ['local', 'server', 'ai'],
@@ -225,6 +228,7 @@ export function sanitizeSettings(value: unknown): Settings {
     knownLanguages: pickStringArray(raw.knownLanguages),
     buttonPosition: pickEnum(raw.buttonPosition, BUTTON_POSITIONS, 'below'),
     buttonVisibility: pickEnum(raw.buttonVisibility, BUTTON_VISIBILITY_MODES, 'language'),
+    forcePluginTranslation: pickBool(raw.forcePluginTranslation, false),
     presentationMode: pickEnum(raw.presentationMode, ['replace', 'bilingual'] as const, 'replace'),
     decorationStyle: pickEnum(raw.decorationStyle, ['line', 'background', 'none'] as const, 'line'),
     engineOrder: pickEngineOrder(raw.engineOrder),

@@ -31,6 +31,9 @@ export const zhCN = {
   visibilityLanguageDesc: '内容语言属于目标语言或「我懂的语言」时隐藏按钮（默认）。',
   visibilityAlways: '始终显示',
   visibilityAlwaysDesc: '所有非空内容都显示翻译按钮，包括与目标语言相同的内容。',
+  forcePluginTranslation: '强制使用插件翻译',
+  forcePluginTranslationDesc:
+    '默认使用实例自带翻译；开启后即使实例提供翻译也显示 Transtodon 的帖子翻译按钮。个人简介与 About 页仍由插件翻译。',
   posAbove: '正文上方',
   posBelow: '正文下方',
   presentationMode: '译文呈现',

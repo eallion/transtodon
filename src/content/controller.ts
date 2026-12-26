@@ -33,6 +33,8 @@ import { isShortContent } from './short-content';
 
 export interface ContentController {
   updateSettings(settings: Settings): void;
+  /** Update whether the current instance offers built-in post translation. */
+  updateInstanceTranslation(enabled: boolean | null): void;
   destroy(): void;
   /** Force a rescan (also called by the MutationObserver). */
   scan(): void;
@@ -44,6 +46,8 @@ export interface ContentControllerOptions {
   engine: TranslateEngine;
   /** Defaults to auto-detection. */
   adapter?: Adapter | null;
+  /** Whether the instance offers built-in post translation; null = unknown. */
+  instanceTranslation?: boolean | null;
   browserLanguage?: string;
   /** Defaults to the global IntersectionObserver. Injectable for tests. */
   intersectionObserverFactory?: (
@@ -103,6 +107,7 @@ export function startContentController(options: ContentControllerOptions): Conte
   let settings = options.settings;
   let adapter: Adapter | null =
     options.adapter !== undefined ? options.adapter : detectAdapter(doc);
+  let instanceTranslation: boolean | null = options.instanceTranslation ?? null;
 
   /** Translated state keyed by post id, survives virtual-list recycling. */
   const stateById = new Map<string, PostState>();
@@ -640,6 +645,10 @@ export function startContentController(options: ContentControllerOptions): Conte
       if (skippedFor === post.id) return;
       skipped.delete(post.element);
     }
+    if (!settings.forcePluginTranslation && instanceTranslation === true) {
+      skipped.set(post.element, post.id);
+      return;
+    }
     const rawText = post.contentElement.textContent ?? '';
     const effectiveLang = resolvePostLanguage(post.lang, rawText);
     if (!needsButton(post.lang, effectiveLang)) {
@@ -721,7 +730,12 @@ export function startContentController(options: ContentControllerOptions): Conte
       if (binding) teardownBinding(element, binding, false);
       else boundElements.delete(element);
     }
-    for (const post of adapter.findPosts(doc.body)) {
+    const posts = adapter.findPosts(doc.body);
+    if (instanceTranslation !== true && posts.some((post) => post.officialButton)) {
+      instanceTranslation = true;
+      if (!settings.forcePluginTranslation) teardownBindings();
+    }
+    for (const post of posts) {
       setupPost(post);
     }
   }
@@ -755,6 +769,20 @@ export function startContentController(options: ContentControllerOptions): Conte
 
   return {
     scan,
+    updateInstanceTranslation(enabled) {
+      if (enabled === true) {
+        if (instanceTranslation === true) return;
+        instanceTranslation = true;
+        if (!settings.forcePluginTranslation) {
+          teardownBindings();
+          scan();
+        }
+        return;
+      }
+      if (enabled === false && instanceTranslation === null) {
+        instanceTranslation = false;
+      }
+    },
     updateSettings(next) {
       const previousTarget = targetLanguage();
       const previousEngineOrder = settings.engineOrder.join('\n');

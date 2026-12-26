@@ -34,6 +34,9 @@ export const es: Record<MessageKey, string> = {
   visibilityAlways: 'Mostrar siempre',
   visibilityAlwaysDesc:
     'Muestra el botón Traducir en todo contenido no vacío, incluido el que ya está en el idioma de destino.',
+  forcePluginTranslation: 'Forzar traducción de la extensión',
+  forcePluginTranslationDesc:
+    'Usa por defecto la traducción integrada de la instancia. Actívalo para mostrar el botón de traducción de publicaciones de Transtodon aunque la instancia ofrezca traducción. Las biografías y las páginas About siguen traduciéndose con la extensión.',
   posAbove: 'Encima del texto',
   posBelow: 'Debajo del texto',
   presentationMode: 'Presentación de la traducción',

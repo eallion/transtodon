@@ -7,11 +7,12 @@
 - 不申请 `<all_urls>`：安装时只有 `storage`、`scripting`、`activeTab`（Chrome 另有 `offscreen`）；站点与模型下载域名均按需逐域名授权。
 - 无遥测、无分析、无广告、无云同步；API Key 只保存在本机 `storage.local`。
 
-当前版本：`1.0.0`（2026-12-26）。商店上架材料见 [`store/`](store/README.md)。
+当前版本：`1.0.1`（2026-12-27）。商店上架材料见 [`store/`](store/README.md)。
 
 ## 功能
 
 - 在帖子正文下方（默认，选项左侧）或正文上方（选项右侧）注入「翻译」按钮；默认替换原文，可切换为双语对照（原文下方追加译文）；Mastodon 官方翻译按钮保持原样共存。
+- 实例自带翻译检测：默认优先使用实例自带帖子翻译（通过页面官方翻译按钮与 `GET /api/v2/instance` 的 `configuration.translation.enabled` 判断）；实例提供翻译时不注入插件帖子按钮。通用设置新增「强制使用插件翻译」（默认关闭），开启后即使实例自带翻译也显示插件按钮；个人简介与 About 页仍由插件翻译。
 - 支持个人简介与实例 About 页翻译：Mastodon/glitch-soc、Misskey/Sharkey、Pixelfed、Akkoma/Pleroma、PeerTube、WriteFreely、Friendica、NodeBB 的 About 页，以及 Mastodon、Misskey、Pixelfed、Akkoma/Pleroma、Lemmy/PieFed、PeerTube、Friendica、NodeBB 的个人简介；About 页在双语模式下按段落追加无标题译文块，替换模式可恢复原文；Lemmy 无标准 `/about` 路由、WriteFreely 个人页是博客流、NodeBB `/about` 404 时不注入。
 - 按钮在静止状态即为带图标、强调色描边与浅色底的胶囊/圆角按钮（不再像纯文本链接）；按宿主软件默认风格提供 Mastodon/glitch-soc、Misskey/Sharkey、Pixelfed、Akkoma/Pleroma、Lemmy/PieFed、PeerTube、WriteFreely、Friendica、NodeBB 变体；静止/悬停对比度已压低（约 7% 强调色底、24% 描边、86% 强调色文字），避免与实例主题明显冲突。
 - 语言判断跟随 Mastodon 官方规范：帖子声明的 `lang` 与客户端/目标语言（或「我懂的语言」）一致时不显示按钮；无 `lang` 属性的帖子用 `franc` + 文字脚本启发式检测（含日文假名、韩文、中文混合文本，以及短英文/荷兰文简介的函数词启发式）；About 页取开头 600 字符采样，避免页尾其他语言的法律文本干扰源语言判断；声明为 `zh`/`zh-*` 但正文大部分或全部是英文（或其他语言）的帖子仍按实际内容识别源语言，在非中文/非英文目标语言下正常翻译。
@@ -26,7 +27,7 @@
 - 联邦软件适配器：Mastodon v4/v5、glitch-soc、Hometown（Mastodon 结构）、Akkoma/Pleroma、Misskey/Sharkey/Firefish/Iceshrimp、Pixelfed、Lemmy/PieFed、PeerTube、WriteFreely、Friendica、NodeBB；结构化定位，不依赖 CSS 类名。
 - 选项页与弹窗使用 React 19 + Cloudflare Kumo 组件库，支持 10 种界面语言（简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español、Português、Русский），跟随系统浅色/深色模式；首次启动（尚未启用任何站点）时在弹窗与选项页明显提示优先使用本地翻译 API；弹窗显示当前站点、NodeInfo 实例识别（如 `Mastodon 4.7.10`）、站点启用开关、引擎快速切换与自动翻译开关；关于页以「Simple Icons 图标 + 链接」显示 GitHub 仓库 `eallion/transtodon`、作者联邦账号 `@eallion@e5n.cc` 与隐私政策 `PRIVACY.md`。
 - 语言包下载支持经英语中转的语言对：例如 `ja → zh-CN` 会一次下载 `ja-en` + `en-zh` 两个语言包，进度按缺失包总大小计算，选项页显示请求的 `ja-zh` 语言对；下载失败与连接失败使用不同提示。
-- 扩展图标：紫色渐变圆角方块 + 官方 Mastodon 大象头轮廓，中央 `m` 位置替换为经典 `文A` 翻译元素（按项目所有者要求）；由 `scripts/generate-icons.py` 生成 16/32/48/128 PNG。Mastodon 大象头来自 Mastodon 官方 press kit，商标归 Mastodon gGmbH 所有。
+- 扩展图标：官方 Mastodon 应用图标同款紫色渐变全幅背景（`#6364FF → #563ACC`）+ 官方大象头轮廓与投影 1:1 复刻，中央 `m` 位置替换为经典 `文A` 翻译元素（按项目所有者要求）；由 `scripts/generate-icons.py` 生成 16/32/48/128 PNG。Mastodon 大象头与紫色背景来自 Mastodon 官方应用图标，商标归 Mastodon gGmbH 所有。
 - 隐私政策以 Markdown 维护在仓库根 [`PRIVACY.md`](PRIVACY.md)，公开仓库后可用的链接为 `https://github.com/eallion/transtodon/blob/main/PRIVACY.md`。
 
 ## 架构
@@ -37,7 +38,7 @@ flowchart LR
     CS["content script<br/>适配器 + 控制器 + Shadow DOM UI"]
   end
   subgraph Ext["扩展"]
-    BG["background<br/>引擎链 + 缓存 + 权限/注册 + NodeInfo"]
+    BG["background<br/>引擎链 + 缓存 + 权限/注册 + NodeInfo/实例检测"]
     OFF["Chrome offscreen document<br/>Chrome Translator API + bergamot worker"]
     FW["Firefox background event page<br/>bergamot worker"]
     OPT["options / popup<br/>React 19 + Kumo"]
@@ -60,7 +61,7 @@ flowchart LR
 - `src/i18n/`：`index.ts` + `locales/`（10 种界面语言）
 - `src/utils/`：`language.ts`、`nodeinfo.ts`、`cache.ts`、`placeholder.ts`、`site.ts`
 - `src/ui/`：`translate-button.ts`、`button-style.ts`、`translation-block.ts`（原生 DOM + Shadow DOM）
-- `tests/unit/`：25 个测试文件、192 个测试；`tests/fixtures/` 含真实抓取的 Mastodon v4/v5 DOM 与合成 fixtures
+- `tests/unit/`：26 个测试文件、198 个测试；`tests/fixtures/` 含真实抓取的 Mastodon v4/v5 DOM 与合成 fixtures
 
 ## 第三方组件与许可证
 
@@ -93,8 +94,8 @@ npm run dev            # Chrome 开发
 npm run dev:firefox    # Firefox 开发
 npm run build:chrome   # 产物 .output/chrome-mv3
 npm run build:firefox  # 产物 .output/firefox-mv3
-npm run zip            # Chrome zip：.output/transtodon-1.0.0-chrome.zip
-npm run zip:firefox    # Firefox zip + 源码包：.output/transtodon-1.0.0-firefox.zip、-sources.zip
+npm run zip            # Chrome zip：.output/transtodon-1.0.1-chrome.zip
+npm run zip:firefox    # Firefox zip + 源码包：.output/transtodon-1.0.1-firefox.zip、-sources.zip
 npm run typecheck
 npm run lint
 npm test
@@ -104,7 +105,7 @@ npm test
 
 - `wxt.config.ts` 在构建时通过 `build:publicAssets` 把 `node_modules/@anylang/bergamot-wasm/build/bergamot-translator-worker.wasm` 复制为产物根目录的 `bergamot-translator-worker.wasm`，避免 Vite 在 lib 模式下把 WASM 内联进 worker JS（否则 Firefox worker 会超过 AMO linter 的 5 MB 解析上限）。
 - Firefox 构建通过 `entrypoints:found` hook 排除 Chrome 专用的 `offscreen` 入口，因此 Firefox 包不含重复的 WASM 资源。
-- 构建产物：Chrome 约 7.15 MB，Firefox 约 6.90 MB（其中 WASM 5.18 MB；Kumo 预编译样式约 182 KB 由 options/popup 共享；10 种界面语言使 options chunk 增至约 120 KB）。
+- 构建产物：Chrome 约 7.16 MB，Firefox 约 6.91 MB（其中 WASM 5.18 MB；Kumo 预编译样式约 182 KB 由 options/popup 共享；10 种界面语言使 options chunk 增至约 120 KB）。
 - 发布用商店资产可复制到 `release/`（已 gitignore）：Chrome 商店包、Firefox 商店包与 AMO 源码包；`npm run zip` / `npm run zip:firefox` 仍输出到 `.output/`。
 
 ## 本地加载测试
@@ -138,7 +139,7 @@ CSP：`script-src 'self' 'wasm-unsafe-eval'; object-src 'self'`。`wasm-unsafe-e
 
 ## Firefox 源码包与可复现构建（AMO）
 
-AMO 要求提交可复现构建的源码包。`npm run zip:firefox` 会由 WXT 自动生成 `.output/transtodon-1.0.0-sources.zip`：
+AMO 要求提交可复现构建的源码包。`npm run zip:firefox` 会由 WXT 自动生成 `.output/transtodon-1.0.1-sources.zip`：
 
 - 包含：`src/`、`tests/`、`public/`、`scripts/`、`store/`、`wxt.config.ts`、`package.json`、`package-lock.json`、`tsconfig.json`、`vitest.config.ts`、`eslint.config.js`、`README.md`、`AGENTS.md`、`CHANGELOG.md`、`PLAN.md`、`LICENSE`。
 - 排除：`node_modules/`、`.output/`、`.wxt/`、`coverage/`、`release/`、`*.zip`、`*.log`、`*.tsbuildinfo`、`.DS_Store`、`Thumbs.db` 以及 `.gitignore`、`.prettierrc.json` 等点文件（构建不需要这些点文件；如需完整仓库快照可另行 `git archive`）。
@@ -149,20 +150,20 @@ AMO 要求提交可复现构建的源码包。`npm run zip:firefox` 会由 WXT �
 npm ci
 npm run build:firefox
 # 可选：npm run zip:firefox 生成上传用 zip 与源码包
-#   .output/transtodon-1.0.0-firefox.zip
-#   .output/transtodon-1.0.0-sources.zip
+#   .output/transtodon-1.0.1-firefox.zip
+#   .output/transtodon-1.0.1-sources.zip
 ```
 
 - 构建仅依赖 `package-lock.json` 锁定的 npm 包；无远程代码生成、无构建期网络请求（`npm ci` 除外）。
 - `bergamot-translator-worker.wasm` 从 `node_modules/@anylang/bergamot-wasm/build/` 原样复制，可在产物根目录核对 SHA-256。
 - 产物 `.output/firefox-mv3/` 可与提交 zip 逐文件比对（构建时间戳等元数据除外）。
 
-## 验证状态（2026-12-26）
+## 验证状态（2026-12-27）
 
 已实际执行并通过：
 
-- **单元测试**：25 个测试文件、192 个测试通过（`npm test`）；`npm run typecheck`、`npm run lint`（ESLint + Prettier）通过。
-- **构建**：`npm run build:chrome`、`npm run build:firefox` 成功；Chrome 7.15 MB、Firefox 6.90 MB；`npm run zip` / `npm run zip:firefox` 生成 Chrome 2.63 MB、Firefox 2.51 MB、sources 1.19 MB。
+- **单元测试**：26 个测试文件、198 个测试通过（`npm test`）；`npm run typecheck`、`npm run lint`（ESLint + Prettier）通过。
+- **构建**：`npm run build:chrome`、`npm run build:firefox` 成功；Chrome 7.16 MB、Firefox 6.91 MB；`npm run zip` / `npm run zip:firefox` 生成 Chrome 2.63 MB、Firefox 2.51 MB、sources 1.37 MB。
 - **AMO linter**：`npx web-ext lint --source-dir .output/firefox-mv3` → **0 errors**，13 个 `UNSAFE_VAR_ASSIGNMENT`（innerHTML）警告（11 个来自 content script 原文/译文 innerHTML，2 个来自 React DOM 内部实现），详见 `store/manifest-audit.md`。
 - **Chrome 真机 E2E**（Playwright Chromium 1260 加载扩展，真实鼠标点击）：
   - `hachyderm.io`（Mastodon 4.7.10）、`mastodon.social`（Mastodon 5.0.4）、`e5n.cc`（Mastodon 5.0.4+glitch）：按钮注入、点击不导航、语言包下载确认、bergamot 翻译出中文、链接/话题/代码/`<br>`/图片占位保留。
@@ -175,6 +176,7 @@ npm run build:firefox
   - 新联邦软件适配器（真实页面注入验证）：PeerTube（`peertube.tv`）、WriteFreely（`read.write.as`）、Friendica（`libranet.de`）、NodeBB（`community.windy.com`）均注入对应样式按钮；Lemmy/PieFed 因 `lemmy.ml` 的 Anubis 反爬未在真实页面验证，使用本地 fixture 在扩展中验证按钮注入与翻译。
   - 个人简介与 About 页（真实页面 + 本地 bergamot 翻译）：Mastodon（`mastodon.social/@Mastodon`、`/about`）、Misskey（`misskey.io/@syuilo`、`/about`）、Pixelfed（`pixelfed.social/@dansup`、`/site/about`）、Akkoma/Pleroma（`pleroma.envs.net/users/creme`、`/about`）、PeerTube（`peertube.tv/a/nja`、`/about`）、WriteFreely（`read.write.as/about`）、Friendica（`libranet.de/profile/alfred`、`/about`）、NodeBB（`community.nodebb.org/user/julian`）、Lemmy（`lemmy.dbzer0.com/u/db0`）均注入对应样式按钮并验证翻译流程；NodeBB/Lemmy 的 `/about` 404 页面不注入按钮；Misskey 关于页替换后定位仍稳定；Friendica About 页按开头 600 字符采样识别源语言。
   - 新设置与交互：通用页「翻译按钮显示」默认「仅非我熟悉的语言」，切换「始终显示」后同语言简介/帖子也显示按钮并提示「内容已是目标语言」；内容范围「翻译个人简介」「翻译实例关于页」可实时开关；Mastodon About 页双语模式按段落追加无标题译文块并可隐藏/显示，个人简介双语块带源语言下拉；9 种软件按钮计算样式确认低对比度（7% 强调色底、24% 描边、86% 强调色文字）与各自圆角/字重。
+  - 实例自带翻译检测：`mastodon.social/@Mastodon`（Mastodon 5.0.4，`configuration.translation.enabled=true`）默认不注入帖子插件按钮，个人简介仍由插件翻译；`hachyderm.io/explore` 默认 0 个插件帖子按钮，开启 `forcePluginTranslation` 后注入 2 个；`e5n.cc`（`configuration.translation.enabled=false`）默认注入插件按钮；Chrome 商店截图已改用 `mastodon.social/@Mastodon` 官方账号页面（双语简介与替换简介）。
 - **Firefox 真机 E2E**（Firefox 153.9.0esr headless + geckodriver 0.37.1，临时加载 `.output/firefox-mv3`；本轮改动后已复跑）：
   - `hachyderm.io`、`mastodon.social`、`e5n.cc`：background event page 直接创建 bergamot worker、下载 WASM 与语言包、翻译出中文、点击不导航；Kumo 选项页正常渲染并显示已下载 `en-zh` 语言包。
 - **真实 DOM fixtures**：`tests/fixtures/mastodon-v5-real.html`（mastodon.social 5.0.4 投票帖，含嵌套 article）与 `mastodon-v4-real.html`（hachyderm.io 4.7.10）。
@@ -184,7 +186,7 @@ npm run build:firefox
 - **Chrome Translator API 实际下载**：本机品牌版 Chrome 159 暴露 `Translator`，`availability` 为 `downloadable`，但 `Translator.create()` 在当前环境挂起无法下载模型；已通过单元测试覆盖 15 秒空闲超时与 bergamot 回退。真实 Chrome 中 Translator API 可用时会优先使用；若挂起/失败则回退 bergamot。
 - **Akkoma / Pleroma / Misskey / Pixelfed / Lemmy 真实前端**：个人简介与 About 页已在真实页面验证（见上）；时间线帖子适配器仍以合成 fixtures 为主，未逐一在登录态真实时间线验证。Mastodon v4/v5 与 glitch-soc 已真机验证；PeerTube、WriteFreely、Friendica、NodeBB 已在真实页面验证按钮注入；Lemmy/PieFed 的 `/about` 没有标准路由（404 时不注入），个人简介已验证。
 - **About 页覆盖范围**：Lemmy UI 当前没有标准 `/about` 路由；WriteFreely 个人页是博客流而非简介；NodeBB 仅在存在非 404 的 About 页面时注入；Friendica About 页可能混入其他语言的法律文本，源语言按开头 600 字符采样判断。
-- **官方翻译按钮共存**：仅在合成 fixture 上验证；未在登录态真实实例上验证。
+- **官方翻译按钮共存**：实例自带翻译检测已在真实 `mastodon.social/@Mastodon` 页面验证（默认跳过帖子插件按钮，个人简介仍由插件翻译）；强制模式已在 `hachyderm.io/explore` 真实页面验证（官方按钮与插件按钮同时存在，注入 2 个插件帖子按钮）。
 - **原生权限弹窗**：自动化测试使用预授权 host_permissions 的测试构建；真实 Chrome/Firefox 的权限确认弹窗需人工点击一次。
 - **Firefox Android / Safari / 移动端**：不在 v1 范围。
 - **性能基准**：未测量时间线滚动帧率与内存占用。
@@ -194,7 +196,8 @@ npm run build:firefox
 ## 商店材料
 
 - [`store/README.md`](store/README.md)：上架材料清单与提交前检查
-- [`store/chrome-listing.md`](store/chrome-listing.md)：Chrome Web Store 文案、权限说明、数据使用声明
+- [`store/chrome/`](store/chrome/README.md)：Chrome Web Store 提交包（产品详情、隐私权信息、图标、1 张 1280×800 截图、440×280 小型宣传图块、1400×560 最大型宣传图块）
+- [`store/chrome-listing.md`](store/chrome-listing.md)：Chrome Web Store 详细文案、权限说明、数据使用声明与核对清单
 - [`store/firefox-listing.md`](store/firefox-listing.md)：AMO 文案、数据收集声明、审核备注、源码包说明
 - [`PRIVACY.md`](PRIVACY.md)：中英双语隐私政策（公开仓库链接：`https://github.com/eallion/transtodon/blob/main/PRIVACY.md`）
 - [`store/manifest-audit.md`](store/manifest-audit.md)：双平台 manifest 与 linter 校验记录

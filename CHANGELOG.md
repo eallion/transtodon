@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.1 — 2026-12-27
+
+### 新增
+
+- 实例自带翻译检测：通过 `GET /api/v2/instance` 的 `configuration.translation.enabled` 判断实例是否提供自带帖子翻译，并以页面上的官方翻译按钮作为 DOM 回退；检测结果在后台内存中短期缓存。
+- 新增「强制使用插件翻译」设置（默认关闭）：默认在实例自带帖子翻译时不注入 Transtodon 的帖子翻译按钮，使用实例原翻译；开启后即使实例提供翻译也显示插件按钮。个人简介与实例 About 页仍由插件翻译（Mastodon 官方翻译不覆盖这些内容）。
+- Chrome Web Store 提交包 `store/chrome/`：`product-details.md`、`privacy-practices.md`、`assets/icon-128.png`、`assets/screenshot-1-1280x800.png`、`assets/small-promo-tile-440x280.png`、`assets/marquee-promo-tile-1400x560.png`、`assets/SHA256SUMS`；`scripts/generate-chrome-assets.py` 可复现生成。
+- 图标紫色背景改为 Mastodon 官方应用图标 1:1 复刻：全幅紫色渐变 `#6364FF → #563ACC`、官方大象头轮廓与投影；中央 `m` 仍替换为 `文A`。重新生成 16/32/48/128 PNG。
+
+### 变更
+
+- Chrome 商店截图改用 `https://mastodon.social/@Mastodon` 官方账号页面：`store/screenshots/real-1-bilingual.png`（双语简介）与 `real-2-replace.png`（替换简介），并同步 `store/chrome/assets/screenshot-1-1280x800.png`。
+- 更新 `README.md`、`AGENTS.md`、`PRIVACY.md`、`store/README.md`、`store/chrome-listing.md`、`store/firefox-listing.md`、`store/manifest-audit.md`、`store/screenshots/README.md` 与第三方声明；隐私政策补充 `/api/v2/instance` 检测说明。
+- `wxt.config.ts` 的 AMO 源码包排除 `release/**` 与 `store/screenshots/mock/**`，避免把发布包递归打包进源码包。
+- 测试增至 26 个测试文件、198 个测试；新增 `tests/unit/instance-translation.test.ts` 与控制器实例翻译检测/强制插件测试。
+
 ## 1.0.0 — 2026-12-26
 
 首个可发布版本（Chrome MV3 / Firefox MV3）。
@@ -17,7 +33,7 @@
 - 译文缓存：`lru-cache` + `storage.local`，7 天 TTL。
 - 选项页与弹窗使用 React 19 + Cloudflare Kumo 组件库（10 种界面语言，跟随系统浅色/深色模式）：通用、翻译引擎、自动翻译、内容范围、站点管理（批量输入/导入导出/NodeInfo 识别）、关于；关于页以「图标 + 链接」显示 GitHub 仓库 `eallion/transtodon`、作者联邦账号 `@eallion@e5n.cc` 与隐私政策；首次启动（尚未启用站点）时在弹窗与选项页明显提示优先使用本地翻译 API。
 - 语言包下载修复：`ja → zh-CN` 等需要经英语中转的语言对会一次下载 `ja-en` + `en-zh` 两个语言包，进度按缺失包总大小计算，选项页显示请求的 `ja-zh` 语言对；下载失败使用独立错误提示。
-- 扩展图标更新为紫色渐变圆角方块 + 官方 Mastodon 大象头轮廓，中央 `m` 位置替换为经典 `文A` 翻译元素（按项目所有者要求）。`scripts/generate-icons.py` 可复现生成 16/32/48/128 PNG。
+- 扩展图标更新为 Mastodon 官方应用图标同款紫色渐变全幅背景（`#6364FF → #563ACC`）+ 官方大象头轮廓与投影 1:1 复刻，中央 `m` 位置替换为经典 `文A` 翻译元素（按项目所有者要求）。`scripts/generate-icons.py` 可复现生成 16/32/48/128 PNG。
 - 弹窗：当前站点启用（逐域名申请站点 + `storage.googleapis.com` 权限）、NodeInfo 实例信息、引擎快速切换、自动翻译开关。
 - 权限最小化：无 `<all_urls>`、无静态 content_scripts、无 host_permissions；动态注册 content script。
 - 测试：25 个测试文件、192 个测试；真实 Mastodon v4/v5 DOM fixtures 与新增联邦软件 fixtures；Chrome/Firefox 真机 E2E 验证脚本（仓库外 scratch）。
@@ -49,6 +65,13 @@
 - 语言检测增强：短英文/荷兰文简介使用函数词启发式，减少 `franc` 对短文本的误判；About 页取开头 600 字符采样，避免页尾其他语言法律文本干扰；Misskey 关于页定位在替换译文后保持稳定；Friendica 页面不再被 Misskey 适配器误判。
 - 测试增至 25 个测试文件、192 个测试；新增 `tests/unit/page-content.test.ts` 覆盖定位、替换/双语、开关、始终显示、按钮样式与混合语言采样。
 - 真实页面 E2E 覆盖 Mastodon、Misskey、Pixelfed、Akkoma/Pleroma、PeerTube、WriteFreely、Friendica、NodeBB、Lemmy 的个人简介/About 页；NodeBB/Lemmy `/about` 404 不注入；验证始终显示、两个内容开关、双语 About/简介与 9 种按钮计算样式。
+
+### 第五轮调整（2026-12-27）
+
+- 图标紫色背景改为 Mastodon 官方应用图标 1:1 复刻：全幅紫色渐变 `#6364FF → #563ACC`、官方大象头轮廓与投影；中央 `m` 仍替换为 `文A`。重新生成 16/32/48/128 PNG。
+- 新增 Chrome Web Store 提交包 `store/chrome/`：`product-details.md`（产品详情）、`privacy-practices.md`（隐私权相关信息）、`assets/icon-128.png`、`assets/screenshot-1-1280x800.png`（1 张 1280×800 真实截图）、`assets/small-promo-tile-440x280.png`、`assets/marquee-promo-tile-1400x560.png`、`assets/SHA256SUMS`。
+- 新增 `scripts/generate-chrome-assets.py` 可复现生成 Chrome 图标副本、截图副本与两张宣传图块；更新 `store/README.md`、`store/chrome-listing.md`、`store/manifest-audit.md`、`README.md`、`AGENTS.md` 与第三方声明。
+- 修正英文商店文案中按钮显示两态标签为 `Only for unfamiliar languages` / `Always show`。
 
 ### 变更（相对旧骨架）
 

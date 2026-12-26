@@ -1,6 +1,6 @@
-# Firefox Add-ons (AMO) 上架资料（Transtodon 1.0.0）
+# Firefox Add-ons (AMO) 上架资料（Transtodon 1.0.1）
 
-> 状态：**材料已按 1.0.0 核对，可提交**。尚未登录 AMO 账号、尚未提交。
+> 状态：**材料已按 1.0.1 核对，可提交**。尚未登录 AMO 账号、尚未提交。
 > 本文件是 AMO 后台的唯一文案来源；后续修改直接改这里，再按文末清单重新打包。
 > 提交前唯一需要所有者完成的外部动作：把 GitHub 仓库设为 public，使隐私政策 URL 可公开访问。
 
@@ -11,19 +11,19 @@
 | Name                            | `Transtodon`                                                                                                                                |
 | Add-on URL                      | 建议 `transtodon`（AMO 自动分配，可编辑；若被占用换一个，如 `transtodon-translate`）                                                        |
 | Add-on ID                       | `transtodon@eallion.com`（manifest 已声明；上架后不可更改，提交前确认域名归属）                                                             |
-| Version                         | `1.0.0`                                                                                                                                     |
+| Version                         | `1.0.1`                                                                                                                                     |
 | Summary                         | 见下方「摘要 Summary」；中文或英文，≤250 字符                                                                                               |
 | Description                     | 见下方「描述 Description」；中文或英文                                                                                                      |
 | Categories                      | Firefox：语言支持（Language Support）+ 其他（Other）；Firefox for Android：可不选或选语言支持                                               |
 | Tags                            | `translation`, `mastodon`, `fediverse`, `privacy`, `local-first`, `bergamot`（按后台允许数量取舍）                                          |
 | License                         | MIT（仓库根 `LICENSE`；随包 `@anylang/bergamot-wasm` 为 MPL-2.0，已在第三方声明注明）                                                       |
-| Icon                            | `public/icons/icon-128.png`（128×128）                                                                                                      |
+| Icon                            | `public/icons/icon-128.png`（128×128；官方 Mastodon 应用图标同款紫色渐变背景 + 大象头 + `文A`）                                             |
 | Screenshots                     | `store/screenshots/real-1-bilingual.png`、`real-2-replace.png`、`real-3-options-engines.png`、`real-4-options-sites.png`（1280×800，4 张）  |
 | Homepage                        | `https://github.com/eallion/transtodon`                                                                                                     |
 | Support website                 | `https://github.com/eallion/transtodon/issues`                                                                                              |
 | Support email                   | 填写你的 AMO 开发者账号邮箱（必填）                                                                                                         |
 | Privacy policy                  | 勾选「This add-on has a privacy policy」；URL 填 `https://github.com/eallion/transtodon/blob/main/PRIVACY.md`，或直接粘贴 `PRIVACY.md` 全文 |
-| Source code submission          | 是（Yes）；上传 `.output/transtodon-1.0.0-sources.zip`                                                                                      |
+| Source code submission          | 是（Yes）；上传 `.output/transtodon-1.0.1-sources.zip`                                                                                      |
 | Notes for Reviewers             | 见下方「审核备注」                                                                                                                          |
 | Compatible platforms            | Firefox Desktop（`strict_min_version` 142.0）；Android 未验证，可不勾选                                                                     |
 | Experimental / requires payment | 否 / 否                                                                                                                                     |
@@ -49,6 +49,7 @@ Firefox 版本地引擎基于 Mozilla Bergamot（Firefox Translations）WASM 引
 功能：
 
 - 在帖子正文下方（默认）或正文上方注入「翻译」按钮，默认替换原文，可切换为双语对照（原文下方追加译文）；Mastodon 官方翻译按钮保持原样共存
+- 实例自带翻译检测：默认优先使用实例自带帖子翻译（页面官方翻译按钮 + `GET /api/v2/instance` 的 `configuration.translation.enabled`）；实例提供翻译时不注入插件帖子按钮。通用设置新增「强制使用插件翻译」（默认关闭），开启后即使实例自带翻译也显示插件按钮；个人简介与 About 页仍由插件翻译
 - 支持个人简介与实例 About 页翻译：Mastodon/glitch-soc、Misskey/Sharkey、Pixelfed、Akkoma/Pleroma、PeerTube、WriteFreely、Friendica、NodeBB 的 About 页，以及 Mastodon、Misskey、Pixelfed、Akkoma/Pleroma、Lemmy/PieFed、PeerTube、Friendica、NodeBB 的个人简介；About 页双语模式按段落追加无标题译文块，替换模式可恢复原文；Lemmy 无标准 `/about` 路由、WriteFreely 个人页是博客流、NodeBB `/about` 404 时不注入
 - 按钮静止状态为带图标、强调色描边与浅色底的胶囊/圆角按钮，并按 Mastodon/glitch-soc、Misskey/Sharkey、Pixelfed、Akkoma/Pleroma、Lemmy/PieFed、PeerTube、WriteFreely、Friendica、NodeBB 提供样式变体；对比度保持克制（约 7% 强调色底、24% 描边、86% 强调色文字）
 - 语言判断跟随 Mastodon 官方规范：声明语言与客户端/目标语言或「我懂的语言」一致时不显示按钮；无 `lang` 属性的帖子用 `franc` + 文字脚本启发式检测（支持日文、韩文、中文混合文本，以及短英文/荷兰文简介的函数词启发式）；About 页取开头 600 字符采样，避免页尾其他语言法律文本干扰；声明为 `zh`/`zh-*` 但正文大部分或全部是英文的帖子仍按实际内容识别源语言
@@ -77,10 +78,11 @@ You can optionally configure a LibreTranslate server or an OpenAI-compatible end
 Features:
 
 - Adds a Translate button below (default) or above post text; by default the translation replaces the original, with a switch to bilingual mode (translation appended below the original). Mastodon's own translate button is left untouched.
+- Instance translation detection: uses the instance's built-in post translation by default (official translate button in the page plus `GET /api/v2/instance` `configuration.translation.enabled`); no plugin post button is injected when the instance offers translation. The General settings add "Force plugin translation" (off by default) to show the plugin button even when the instance translates; profile bios and About pages are still translated by the extension.
 - Translates profile bios and instance About pages: About pages for Mastodon/glitch-soc, Misskey/Sharkey, Pixelfed, Akkoma/Pleroma, PeerTube, WriteFreely, Friendica and NodeBB, and profile bios for Mastodon, Misskey, Pixelfed, Akkoma/Pleroma, Lemmy/PieFed, PeerTube, Friendica and NodeBB. About pages use per-paragraph untitled translation blocks in bilingual mode and restore the original in replace mode; no button is injected on Lemmy's missing `/about` route, WriteFreely's blog-stream profile, or NodeBB's 404 `/about` page.
 - The button is a real pill/rounded button at rest (translate icon, accent border and tinted background) with per-software variants for Mastodon/glitch-soc, Misskey/Sharkey, Pixelfed, Akkoma/Pleroma, Lemmy/PieFed, PeerTube, WriteFreely, Friendica and NodeBB; contrast is kept restrained (about 7% accent background, 24% border, 86% accent text).
 - Language visibility follows Mastodon's official rule: no button when the declared status language matches the viewer's target language or "languages I understand" list; posts without a `lang` attribute are detected with `franc` plus script heuristics (including mixed Japanese/Korean/Chinese text and short English/Dutch bio function-word hints); About pages sample the first 600 characters so legal text in another language at the bottom does not skew the source language; posts tagged `zh`/`zh-*` whose text is mostly or entirely English still use actual content detection for the source language.
-- The General settings offer two button-visibility modes: "Only when not my language" (default) and "Always show" (same-language content and short posts also get a button; clicking same-language content reports "Content is already in the target language" without calling an engine).
+- The General settings offer two button-visibility modes: "Only for unfamiliar languages" (default) and "Always show" (same-language content and short posts also get a button; clicking same-language content reports "Content is already in the target language" without calling an engine).
 - Very short posts (fewer than 20 Unicode code points after whitespace collapsing) hide the button until the status is hovered or focused; touch devices always show it; "Always show" bypasses this limit.
 - Bilingual mode supports left border / light background / no decoration; change the detected source language from a dropdown to re-translate immediately.
 - Content scope toggles: content warnings (CW), poll options, image alt text, "Translate profile bios" and "Translate instance about pages" (the last two are on by default).
@@ -106,7 +108,7 @@ manifest 声明：
 
 说明：
 
-- 默认本地模式：帖子文本只在设备内处理，不发送到任何服务器；语言包下载请求只获取 Mozilla 官方模型文件，不含帖子内容或用户标识。
+- 默认本地模式：帖子文本只在设备内处理，不发送到任何服务器；语言包下载请求只获取 Mozilla 官方模型文件，不含帖子内容或用户标识。扩展会向已启用实例请求 NodeInfo 与 `/api/v2/instance` 检测实例是否自带帖子翻译，不发送帖子内容。
 - 可选服务器/AI 模式：只有用户主动配置并启用 LibreTranslate 或 OpenAI 兼容引擎时，待译文本才会发送到**用户自己配置的地址**；用户填写的 API Key 只保存在本机 `storage.local`，仅发送给该服务用于鉴权。
 - 开发者不运营服务器、不接收任何数据、无分析/遥测/广告/追踪，不出售或共享任何用户数据。
 - 因此声明 `websiteContent`（帖子文本）与 `authenticationInfo`（用户配置的 API Key）；未声明 `none`，因为可选服务器/AI 模式会把数据发送到用户配置的地址。完整口径见仓库根 `PRIVACY.md`。
@@ -139,7 +141,7 @@ How to test:
 1. Install the add-on and open a public Mastodon instance, for example https://mastodon.social/explore or https://hachyderm.io/explore.
 2. Click the Transtodon toolbar icon and enable the current site. The add-on requests only that site's origin plus storage.googleapis.com (for Mozilla language packs) at this moment.
 3. Reload the page and click the "Translate" button on a post. On Firefox the local engine is the bundled Mozilla Bergamot WASM engine. On first use of a language pair, the add-on asks for confirmation before downloading Mozilla's official language pack (about 30-70 MB) from storage.googleapis.com. No post text leaves the device in local mode.
-4. Profile bios and instance About pages are translated the same way, for example https://mastodon.social/@Mastodon and https://mastodon.social/about. The General settings offer "Only when not my language" (default) and "Always show"; the Content scope section has toggles for profile bios and About pages.
+4. Profile bios and instance About pages are translated the same way, for example https://mastodon.social/@Mastodon and https://mastodon.social/about. On instances with built-in post translation (e.g. mastodon.social), the extension uses the instance translation by default and does not inject its own post button; the General settings offer "Force plugin translation" (off by default) to override this. The General settings also offer "Only for unfamiliar languages" (default) and "Always show"; the Content scope section has toggles for profile bios and About pages.
 5. Optional LibreTranslate / OpenAI-compatible engines are off by default and only send text to the endpoint the user explicitly configures.
 
 Permissions:
@@ -161,28 +163,28 @@ Privacy: The developer operates no server and receives no user data. See https:/
 
 AMO 要求提交可复现构建的源码包。构建步骤已写入仓库根 `README.md`「Firefox 源码包与可复现构建」一节，要点：
 
-1. 源码包内容：`npm run zip:firefox` 生成的 `.output/transtodon-1.0.0-sources.zip` 包含 `src/`、`tests/`、`public/`、`scripts/`、`store/`、`wxt.config.ts`、`package.json`、`package-lock.json`、`tsconfig.json`、`vitest.config.ts`、`eslint.config.js`、`README.md`、`AGENTS.md`、`CHANGELOG.md`、`PLAN.md`、`PRIVACY.md`、`LICENSE`；排除 `node_modules/`、`.output/`、`.wxt/`、`coverage/`、`release/`、`*.zip`、`*.log`、`*.tsbuildinfo`、`.DS_Store`、`Thumbs.db` 及点文件（构建不需要）。
+1. 源码包内容：`npm run zip:firefox` 生成的 `.output/transtodon-1.0.1-sources.zip` 包含 `src/`、`tests/`、`public/`、`scripts/`、`store/`、`wxt.config.ts`、`package.json`、`package-lock.json`、`tsconfig.json`、`vitest.config.ts`、`eslint.config.js`、`README.md`、`AGENTS.md`、`CHANGELOG.md`、`PLAN.md`、`PRIVACY.md`、`LICENSE`；排除 `node_modules/`、`.output/`、`.wxt/`、`coverage/`、`release/`、`store/screenshots/mock/`、`*.zip`、`*.log`、`*.tsbuildinfo`、`.DS_Store`、`Thumbs.db` 及点文件（构建不需要）。
 2. 环境：Node.js 20+（开发环境 24.x）、npm（以 `package-lock.json` 锁定版本，`npm ci` 安装）。
-3. 构建命令：`npm ci && npm run build:firefox`，产物 `.output/firefox-mv3/`；打包上传可用 `npm run zip:firefox`（生成 `.output/transtodon-1.0.0-firefox.zip` 与 `.output/transtodon-1.0.0-sources.zip`）。
+3. 构建命令：`npm ci && npm run build:firefox`，产物 `.output/firefox-mv3/`；打包上传可用 `npm run zip:firefox`（生成 `.output/transtodon-1.0.1-firefox.zip` 与 `.output/transtodon-1.0.1-sources.zip`）。
 4. 构建无网络依赖（除 `npm ci` 拉取依赖外）、无代码生成黑盒：WXT/Vite 标准构建；`bergamot-translator-worker.wasm` 从 `node_modules/@anylang/bergamot-wasm/build/` 原样复制，可在产物根目录核对 SHA-256；产物可与提交包逐文件比对（构建时间戳等元数据除外）。
 5. 第三方代码：运行时依赖 React 19 / React DOM（MIT）、`@cloudflare/kumo` 2.22（MIT）、`@phosphor-icons/react`（MIT）、`simple-icons` 16.41（CC0-1.0，关于页 GitHub/Mastodon 图标）、`@base-ui/react`（MIT，传递依赖）、`@anylang/bergamot-wasm` 1.0.0（MPL-2.0，WASM 二进制随包）、`@webext-core/messaging`（MIT）、`franc`（MIT）、`lru-cache`（ISC）；完整列表与许可证见 README「第三方组件与许可证」与 `public/licenses/THIRD_PARTY_NOTICES.txt`。
-6. 测试：`npm test`（25 个测试文件、192 个测试）、`npm run typecheck`、`npm run lint` 均通过。
+6. 测试：`npm test`（26 个测试文件、198 个测试）、`npm run typecheck`、`npm run lint` 均通过。
 
 给审核员的复现说明可直接引用 README 对应章节。
 
 ## 7. 提交步骤
 
 1. 把 GitHub 仓库设为 public，确认 `https://github.com/eallion/transtodon/blob/main/PRIVACY.md` 可匿名打开。
-2. 运行 `npm ci && npm test && npm run typecheck && npm run lint && npm run build && npm run zip:firefox`，确认 `.output/transtodon-1.0.0-firefox.zip` 与 `.output/transtodon-1.0.0-sources.zip` 存在。
-3. 登录 AMO Developer Hub，选择 **Submit a New Add-on** → **On this site**，上传 `.output/transtodon-1.0.0-firefox.zip`。
-4. 在源码提交步骤选择 **Yes**，上传 `.output/transtodon-1.0.0-sources.zip`。
+2. 运行 `npm ci && npm test && npm run typecheck && npm run lint && npm run build && npm run zip:firefox`，确认 `.output/transtodon-1.0.1-firefox.zip` 与 `.output/transtodon-1.0.1-sources.zip` 存在。
+3. 登录 AMO Developer Hub，选择 **Submit a New Add-on** → **On this site**，上传 `.output/transtodon-1.0.1-firefox.zip`。
+4. 在源码提交步骤选择 **Yes**，上传 `.output/transtodon-1.0.1-sources.zip`。
 5. 在 **Describe Add-on** 填写名称、Add-on URL、摘要、描述、类别、支持邮箱/网站、许可证、隐私政策，并粘贴「Notes for Reviewers」。
 6. 选择兼容平台 Firefox Desktop；提交版本。
 7. 审核通过后先在自己的 Firefox 中从 AMO 安装一次，确认原生权限弹窗与翻译流程，再公开上架。
 
 ## 8. 提交前核对（文案与实现一致性）
 
-- [x] 版本号 `1.0.0` 与 manifest、package.json、CHANGELOG 一致。
+- [x] 版本号 `1.0.1` 与 manifest、package.json、CHANGELOG 一致。
 - [x] 名称、摘要、描述与 manifest/实际功能一致；无关键词堆砌、无未验证的适配器声明。
 - [x] 4 张 1280×800 真实截图（`store/screenshots/real-*.png`）；`screenshots/mock/` 不上传。
 - [x] 128×128 图标（`public/icons/icon-128.png`）。

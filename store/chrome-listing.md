@@ -1,30 +1,31 @@
-# Chrome Web Store 上架资料（Transtodon 1.0.0）
+# Chrome Web Store 上架资料（Transtodon 1.0.1）
 
-> 状态：**材料已按 1.0.0 核对，可提交**。尚未登录 Chrome Web Store 开发者账号、尚未提交。
-> 本文件是 Chrome Web Store 后台的唯一文案来源；后续修改直接改这里，再按文末清单重新打包。
+> 状态：**材料已按 1.0.1 核对，可提交**。尚未登录 Chrome Web Store 开发者账号、尚未提交。
+> 本文件是 Chrome Web Store 的详细说明与核对清单；可直接复制/上传的提交包在 [`chrome/`](chrome/README.md)（产品详情、隐私权信息、图标、截图、宣传图块）。修改功能或权限时请同步更新两处。
 > 提交前唯一需要所有者完成的外部动作：把 GitHub 仓库设为 public，使隐私政策 URL 可公开访问。
 
 ## 0. 提交信息速查
 
-| 后台字段     | 填写内容                                                                                                                                   |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 名称         | `Transtodon`（与 manifest `name` 一致）                                                                                                    |
-| 简短说明     | 见下方「简短说明」；中文或英文二选一，≤132 字符                                                                                            |
-| 详细说明     | 见下方「详细描述」；默认语言选 English 用英文，选 简体中文 用中文                                                                          |
-| 类别         | 工具（Tools）                                                                                                                              |
-| 语言         | 建议 `English`（与 manifest `description` 一致）；如更希望中文默认，选 `简体中文` 并粘贴中文文案                                           |
-| 图标         | `public/icons/icon-128.png`（128×128）                                                                                                     |
-| 截图         | `store/screenshots/real-1-bilingual.png`、`real-2-replace.png`、`real-3-options-engines.png`、`real-4-options-sites.png`（1280×800，4 张） |
-| 小型宣传图块 | 可选，非必需；当前未生成 440×280 图块                                                                                                      |
-| 首页 URL     | `https://github.com/eallion/transtodon`                                                                                                    |
-| 支持 URL     | `https://github.com/eallion/transtodon/issues`                                                                                             |
-| 隐私政策 URL | `https://github.com/eallion/transtodon/blob/main/PRIVACY.md`（仓库设为 public 后生效）                                                     |
-| 版本         | `1.0.0`                                                                                                                                    |
-| 远程代码     | 否（No, I am not using remote code）                                                                                                       |
-| 单一用途     | 见下方「单一用途说明」                                                                                                                     |
-| 权限说明     | 见下方「权限逐条说明」                                                                                                                     |
-| 数据使用声明 | 见下方「数据使用声明」                                                                                                                     |
-| 审核备注     | 见下方「审核备注（Notes for reviewers）」                                                                                                  |
+| 后台字段       | 填写内容                                                                                                        |
+| -------------- | --------------------------------------------------------------------------------------------------------------- |
+| 名称           | `Transtodon`（与 manifest `name` 一致）                                                                         |
+| 简短说明       | 见下方「简短说明」；中文或英文二选一，≤132 字符                                                                 |
+| 详细说明       | 见下方「详细描述」；默认语言选 English 用英文，选 简体中文 用中文                                               |
+| 类别           | 工具（Tools）                                                                                                   |
+| 语言           | 建议 `English`（与 manifest `description` 一致）；如更希望中文默认，选 `简体中文` 并粘贴中文文案                |
+| 图标           | `store/chrome/assets/icon-128.png`（128×128，与 `public/icons/icon-128.png` 一致）                              |
+| 截图           | `store/chrome/assets/screenshot-1-1280x800.png`（1 张，1280×800；源：`store/screenshots/real-1-bilingual.png`） |
+| 小型宣传图块   | `store/chrome/assets/small-promo-tile-440x280.png`（440×280）                                                   |
+| 最大型宣传图块 | `store/chrome/assets/marquee-promo-tile-1400x560.png`（1400×560，可选）                                         |
+| 首页 URL       | `https://github.com/eallion/transtodon`                                                                         |
+| 支持 URL       | `https://github.com/eallion/transtodon/issues`                                                                  |
+| 隐私政策 URL   | `https://github.com/eallion/transtodon/blob/main/PRIVACY.md`（仓库设为 public 后生效）                          |
+| 版本           | `1.0.1`                                                                                                         |
+| 远程代码       | 否（No, I am not using remote code）                                                                            |
+| 单一用途       | 见下方「单一用途说明」                                                                                          |
+| 权限说明       | 见下方「权限逐条说明」                                                                                          |
+| 数据使用声明   | 见下方「数据使用声明」                                                                                          |
+| 审核备注       | 见下方「审核备注（Notes for reviewers）」                                                                       |
 
 > 说明：扩展的 10 种界面语言由扩展内自定义 i18n 实现，manifest 未使用 `_locales` 目录。
 > Chrome Web Store 的本地化商店条目按 `_locales` 目录生成，因此后台可能只提供默认语言条目；
@@ -51,6 +52,7 @@ Transtodon 为 Mastodon 与联邦宇宙网页版提供本地优先的帖子翻�
 功能：
 
 - 在帖子正文下方（默认）或正文上方注入「翻译」按钮，默认替换原文，可切换为双语对照（原文下方追加译文）；Mastodon 官方翻译按钮保持原样共存
+- 实例自带翻译检测：默认优先使用实例自带帖子翻译（页面官方翻译按钮 + `GET /api/v2/instance` 的 `configuration.translation.enabled`）；实例提供翻译时不注入插件帖子按钮。通用设置新增「强制使用插件翻译」（默认关闭），开启后即使实例自带翻译也显示插件按钮；个人简介与 About 页仍由插件翻译
 - 支持个人简介与实例 About 页翻译：Mastodon/glitch-soc、Misskey/Sharkey、Pixelfed、Akkoma/Pleroma、PeerTube、WriteFreely、Friendica、NodeBB 的 About 页，以及 Mastodon、Misskey、Pixelfed、Akkoma/Pleroma、Lemmy/PieFed、PeerTube、Friendica、NodeBB 的个人简介；About 页双语模式按段落追加无标题译文块，替换模式可恢复原文；Lemmy 无标准 `/about` 路由、WriteFreely 个人页是博客流、NodeBB `/about` 404 时不注入
 - 按钮静止状态为带图标、强调色描边与浅色底的胶囊/圆角按钮，并按 Mastodon/glitch-soc、Misskey/Sharkey、Pixelfed、Akkoma/Pleroma、Lemmy/PieFed、PeerTube、WriteFreely、Friendica、NodeBB 提供样式变体；对比度保持克制（约 7% 强调色底、24% 描边、86% 强调色文字）
 - 语言判断跟随 Mastodon 官方规范：声明语言与客户端/目标语言或「我懂的语言」一致时不显示按钮；无 `lang` 属性的帖子用 `franc` + 文字脚本启发式检测（支持日文、韩文、中文混合文本，以及短英文/荷兰文简介的函数词启发式）；About 页取开头 600 字符采样，避免页尾其他语言法律文本干扰；声明为 `zh`/`zh-*` 但正文大部分或全部是英文的帖子仍按实际内容识别源语言
@@ -79,10 +81,11 @@ You can optionally configure a LibreTranslate server or an OpenAI-compatible end
 Features:
 
 - Adds a Translate button below (default) or above post text; by default the translation replaces the original, with a switch to bilingual mode (translation appended below the original). Mastodon's own translate button is left untouched.
+- Instance translation detection: uses the instance's built-in post translation by default (official translate button in the page plus `GET /api/v2/instance` `configuration.translation.enabled`); no plugin post button is injected when the instance offers translation. The General settings add "Force plugin translation" (off by default) to show the plugin button even when the instance translates; profile bios and About pages are still translated by the extension.
 - Translates profile bios and instance About pages: About pages for Mastodon/glitch-soc, Misskey/Sharkey, Pixelfed, Akkoma/Pleroma, PeerTube, WriteFreely, Friendica and NodeBB, and profile bios for Mastodon, Misskey, Pixelfed, Akkoma/Pleroma, Lemmy/PieFed, PeerTube, Friendica and NodeBB. About pages use per-paragraph untitled translation blocks in bilingual mode and restore the original in replace mode; no button is injected on Lemmy's missing `/about` route, WriteFreely's blog-stream profile, or NodeBB's 404 `/about` page.
 - The button is a real pill/rounded button at rest (translate icon, accent border and tinted background) with per-software variants for Mastodon/glitch-soc, Misskey/Sharkey, Pixelfed, Akkoma/Pleroma, Lemmy/PieFed, PeerTube, WriteFreely, Friendica and NodeBB; contrast is kept restrained (about 7% accent background, 24% border, 86% accent text).
 - Language visibility follows Mastodon's official rule: no button when the declared status language matches the viewer's target language or "languages I understand" list; posts without a `lang` attribute are detected with `franc` plus script heuristics (including mixed Japanese/Korean/Chinese text and short English/Dutch bio function-word hints); About pages sample the first 600 characters so legal text in another language at the bottom does not skew the source language; posts tagged `zh`/`zh-*` whose text is mostly or entirely English still use actual content detection for the source language.
-- The General settings offer two button-visibility modes: "Only when not my language" (default) and "Always show" (same-language content and short posts also get a button; clicking same-language content reports "Content is already in the target language" without calling an engine).
+- The General settings offer two button-visibility modes: "Only for unfamiliar languages" (default) and "Always show" (same-language content and short posts also get a button; clicking same-language content reports "Content is already in the target language" without calling an engine).
 - Very short posts (fewer than 20 Unicode code points after whitespace collapsing) hide the button until the status is hovered or focused; touch devices always show it; "Always show" bypasses this limit.
 - Bilingual mode supports left border / light background / no decoration; change the detected source language from a dropdown to re-translate immediately.
 - Content scope toggles: content warnings (CW), poll options, image alt text, "Translate profile bios" and "Translate instance about pages" (the last two are on by default).
@@ -117,7 +120,7 @@ English: The single purpose of this extension is to translate posts, profile bio
 
 - manifest **无 `host_permissions`、无 `<all_urls>`、无静态 `content_scripts` 匹配**；content script 全部经 `scripting.registerContentScripts` 在用户授权域名上动态注册，撤销站点即注销。
 - 远程代码：**无**。全部 JS 与 bergamot WASM 二进制打包在扩展内；CSP 为 `script-src 'self' 'wasm-unsafe-eval'; object-src 'self'`（`wasm-unsafe-eval` 仅用于编译随包 WASM）。运行时从 `storage.googleapis.com` 下载的只有 Mozilla 语言包数据文件（`models.json` 与模型/词表/短列表），不是可执行代码。
-- 网络请求只发往：用户启用的实例域名（content script 注入与 NodeInfo 识别）、`storage.googleapis.com`（Mozilla 语言包，经用户授权）、用户自配的服务器/AI 地址。本地模式零网络发送帖子内容。
+- 网络请求只发往：用户启用的实例域名（content script 注入、NodeInfo 识别与 `/api/v2/instance` 自带翻译检测）、`storage.googleapis.com`（Mozilla 语言包，经用户授权）、用户自配的服务器/AI 地址。本地模式零网络发送帖子内容。
 - 权限申请时机：弹窗勾选「在当前站点启用」时申请站点 origin + `storage.googleapis.com`；选项页批量添加/导入站点时在点击确认时申请新站点 origin + `storage.googleapis.com`；下载语言包时申请 `storage.googleapis.com`；测试连接时申请用户填写的服务器 origin。全部由用户点击触发。
 
 ## 6. 数据使用声明（Privacy practices 填写建议）
@@ -144,7 +147,7 @@ How to test:
 1. Install the extension and open a public Mastodon instance, for example https://mastodon.social/explore or https://hachyderm.io/explore.
 2. Click the Transtodon toolbar icon and enable the current site. The extension requests only that site's origin plus storage.googleapis.com (for Mozilla language packs) at this moment.
 3. Reload the page and click the "Translate" button on a post. The local engine runs on-device: Chrome Translator API is tried first, with the bundled bergamot WASM engine as fallback. On first use of a language pair, the extension asks for confirmation before downloading Mozilla's official language pack (about 30-70 MB) from storage.googleapis.com. No post text leaves the device in local mode.
-4. Profile bios and instance About pages are translated the same way, for example https://mastodon.social/@Mastodon and https://mastodon.social/about. The General settings offer "Only when not my language" (default) and "Always show"; the Content scope section has toggles for profile bios and About pages.
+4. Profile bios and instance About pages are translated the same way, for example https://mastodon.social/@Mastodon and https://mastodon.social/about. On instances with built-in post translation (e.g. mastodon.social), the extension uses the instance translation by default and does not inject its own post button; the General settings offer "Force plugin translation" (off by default) to override this. The General settings also offer "Only for unfamiliar languages" (default) and "Always show"; the Content scope section has toggles for profile bios and About pages.
 5. Optional LibreTranslate / OpenAI-compatible engines are off by default and only send text to the endpoint the user explicitly configures.
 
 Permissions:
@@ -162,19 +165,22 @@ Privacy: The developer operates no server and receives no user data. See https:/
 ## 8. 提交步骤
 
 1. 把 GitHub 仓库设为 public，确认 `https://github.com/eallion/transtodon/blob/main/PRIVACY.md` 可匿名打开。
-2. 运行 `npm ci && npm test && npm run typecheck && npm run lint && npm run build && npm run zip`，确认 `.output/transtodon-1.0.0-chrome.zip` 存在。
-3. 登录 Chrome Web Store Developer Dashboard，创建新条目并上传 `.output/transtodon-1.0.0-chrome.zip`。
-4. 在 **Store listing** 填写：名称、简短说明、详细说明、类别、语言、图标、4 张截图、首页 URL、支持 URL。
-5. 在 **Privacy practices** 填写：单一用途、逐条权限说明、远程代码选 **No**、数据使用勾选与承诺、隐私政策 URL。
+2. 运行 `npm ci && npm test && npm run typecheck && npm run lint && npm run build && npm run zip`，确认 `.output/transtodon-1.0.1-chrome.zip` 存在。
+3. 登录 Chrome Web Store Developer Dashboard，创建新条目并上传 `.output/transtodon-1.0.1-chrome.zip`。
+4. 在 **Store listing** 填写：名称、简短说明、详细说明、类别、语言、首页 URL、支持 URL；上传 `store/chrome/assets/icon-128.png`、`screenshot-1-1280x800.png`、`small-promo-tile-440x280.png`，可选上传 `marquee-promo-tile-1400x560.png`。可直接复制 [`chrome/product-details.md`](chrome/product-details.md)。
+5. 在 **Privacy practices** 填写：单一用途、逐条权限说明、远程代码选 **No**、数据使用勾选与承诺、隐私政策 URL；可直接复制 [`chrome/privacy-practices.md`](chrome/privacy-practices.md)。
 6. 在 **Distribution** 选择所有地区、免费、无应用内购买；按需选择延迟发布。
 7. 提交审核。审核通过后先在自己的 Chrome 中从商店安装一次，确认原生权限弹窗与翻译流程，再公开上架。
 
 ## 9. 提交前核对（文案与实现一致性）
 
-- [x] 版本号 `1.0.0` 与 manifest、package.json、CHANGELOG 一致。
+- [x] 版本号 `1.0.1` 与 manifest、package.json、CHANGELOG 一致。
 - [x] 名称、简短说明、详细描述与 manifest/实际功能一致；无关键词堆砌、无未验证的适配器声明。
-- [x] 4 张 1280×800 真实截图（`store/screenshots/real-*.png`）；`screenshots/mock/` 不上传。
-- [x] 128×128 图标（`public/icons/icon-128.png`）。
+- [x] 1 张 1280×800 真实截图（`store/chrome/assets/screenshot-1-1280x800.png`，源 `store/screenshots/real-1-bilingual.png`）；`screenshots/mock/` 不上传。
+- [x] 128×128 图标（`store/chrome/assets/icon-128.png`，与 `public/icons/icon-128.png` 一致；官方 Mastodon 应用图标同款紫色渐变背景 + 大象头 + `文A`）。
+- [x] 小型宣传图块 440×280（`store/chrome/assets/small-promo-tile-440x280.png`）。
+- [x] 最大型宣传图块 1400×560（`store/chrome/assets/marquee-promo-tile-1400x560.png`，可选）。
+- [x] Chrome 提交包 `store/chrome/`（产品详情、隐私权信息、图标、截图、宣传图块、校验和）。
 - [x] 隐私政策 `PRIVACY.md` 覆盖本地处理、可选服务器/AI 数据去向、API Key 存储、权限与删除方式。
 - [x] 权限最小化：无 `<all_urls>`、无静态 `content_scripts`、无 `host_permissions`；可选主机权限逐域名申请。
 - [x] 远程代码：无；WASM 随包；语言包为数据文件。

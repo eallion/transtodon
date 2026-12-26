@@ -1,6 +1,6 @@
 # 隐私政策 — Transtodon
 
-生效日期：2026-12-26 · 适用于 Chrome 与 Firefox 版本 · [English version below](#privacy-policy--transtodon)
+生效日期：2026-12-27 · 适用于 Chrome 与 Firefox 版本 · [English version below](#privacy-policy--transtodon)
 
 ## 一句话版本
 
@@ -28,7 +28,7 @@ Chrome 版优先使用浏览器内置的 Translator API；不可用或失败时�
 
 扩展不申请 `<all_urls>`，无静态 content script 匹配、无安装时主机权限。只有当你在弹窗或选项页主动启用某个联邦宇宙实例域名时，才逐域名申请该站点的主机权限，并仅在该站点注入翻译按钮与译文；撤销启用即注销注入。批量添加或导入站点时，扩展会在你点击确认时一次性申请这些新站点的主机权限；你拒绝授权则不会添加。启用站点时会同时申请 `storage.googleapis.com` 权限，用于下载 Mozilla 语言包。
 
-扩展会向你启用的实例请求标准 NodeInfo 端点（`/.well-known/nodeinfo`）以识别软件与版本，结果缓存于本机。可选的 http 主机权限仅为你自配的局域网翻译服务预留，同样逐域名、由你的操作触发申请。
+扩展会向你启用的实例请求标准 NodeInfo 端点（`/.well-known/nodeinfo`）以识别软件与版本，并请求 `/api/v2/instance` 检测实例是否提供自带帖子翻译（`configuration.translation.enabled`），用于默认优先使用实例自带翻译；检测结果仅在本机内存中短期缓存。可选的 http 主机权限仅为你自配的局域网翻译服务预留，同样逐域名、由你的操作触发申请。
 
 ## 支持的联邦软件
 
@@ -46,7 +46,7 @@ Transtodon 通过结构化 DOM 适配器支持 Mastodon、glitch-soc、Hometown�
 
 # Privacy Policy — Transtodon
 
-Effective: 2026-12-26 · Applies to the Chrome and Firefox versions
+Effective: 2026-12-27 · Applies to the Chrome and Firefox versions
 
 ## In one sentence
 
@@ -74,7 +74,7 @@ Only if you configure and enable a LibreTranslate or OpenAI-compatible engine in
 
 The extension does not request `<all_urls>` and has no static content-script matches or install-time host permissions. Host permission is requested per domain only when you enable a Fediverse instance in the popup or options page, and the translate UI is injected only on that site. Disabling a site unregisters the injection. When you add or import sites in bulk, the extension requests host permission for those new sites together when you click confirm; if you decline, nothing is added. Enabling a site also requests permission for `storage.googleapis.com` to download Mozilla language packs.
 
-The extension requests the standard NodeInfo endpoint (`/.well-known/nodeinfo`) from instances you enabled to identify the software and version, and caches the result locally. The optional http host permission exists solely for LAN translation servers you configure yourself, likewise requested per domain by your action.
+The extension requests the standard NodeInfo endpoint (`/.well-known/nodeinfo`) from instances you enabled to identify the software and version, and requests `/api/v2/instance` to detect whether the instance offers built-in post translation (`configuration.translation.enabled`), so the instance translation is preferred by default; the detection result is cached in memory on your device for a short time. The optional http host permission exists solely for LAN translation servers you configure yourself, likewise requested per domain by your action.
 
 ## Supported Fediverse software
 

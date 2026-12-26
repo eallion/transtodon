@@ -59,6 +59,7 @@ describe('sanitizeSettings', () => {
     expect(DEFAULT_SETTINGS.buttonPosition).toBe('below');
     expect(DEFAULT_SETTINGS.presentationMode).toBe('replace');
     expect(DEFAULT_SETTINGS.buttonVisibility).toBe('language');
+    expect(DEFAULT_SETTINGS.forcePluginTranslation).toBe(false);
     expect(DEFAULT_SETTINGS.translateProfileBio).toBe(true);
     expect(DEFAULT_SETTINGS.translateAboutPage).toBe(true);
     expect(UI_LOCALES).toEqual(['zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ru']);
@@ -82,6 +83,7 @@ describe('sanitizeSettings', () => {
     expect(s.autoTranslateConcurrency).toBe(8);
     expect(s.autoTranslate).toBe(false);
     expect(s.buttonVisibility).toBe('language');
+    expect(s.forcePluginTranslation).toBe(false);
     expect(s.translateProfileBio).toBe(true);
     expect(s.translateAboutPage).toBe(true);
   });
@@ -89,6 +91,8 @@ describe('sanitizeSettings', () => {
   it('sanitizes button visibility and page-content toggles', () => {
     expect(sanitizeSettings({ buttonVisibility: 'always' }).buttonVisibility).toBe('always');
     expect(sanitizeSettings({ buttonVisibility: 'sometimes' }).buttonVisibility).toBe('language');
+    expect(sanitizeSettings({ forcePluginTranslation: true }).forcePluginTranslation).toBe(true);
+    expect(sanitizeSettings({ forcePluginTranslation: 'yes' }).forcePluginTranslation).toBe(false);
     expect(sanitizeSettings({ translateProfileBio: false }).translateProfileBio).toBe(false);
     expect(sanitizeSettings({ translateAboutPage: false }).translateAboutPage).toBe(false);
     expect(sanitizeSettings({ translateProfileBio: 'no' }).translateProfileBio).toBe(true);

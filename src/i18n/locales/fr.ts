@@ -34,6 +34,9 @@ export const fr: Record<MessageKey, string> = {
   visibilityAlways: 'Toujours afficher',
   visibilityAlwaysDesc:
     'Affiche le bouton Traduire sur tout contenu non vide, y compris celui déjà dans la langue cible.',
+  forcePluginTranslation: 'Forcer la traduction de l’extension',
+  forcePluginTranslationDesc:
+    'Utilise par défaut la traduction intégrée de l’instance. Activez pour afficher le bouton de traduction des publications de Transtodon même lorsque l’instance propose une traduction. Les bios de profil et les pages About restent traduites par l’extension.',
   posAbove: 'Au-dessus du texte',
   posBelow: 'Sous le texte',
   presentationMode: 'Affichage de la traduction',

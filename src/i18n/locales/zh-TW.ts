@@ -32,6 +32,9 @@ export const zhTW: Record<MessageKey, string> = {
   visibilityLanguageDesc: '內容語言屬於目標語言或「我懂的語言」時隱藏按鈕（預設）。',
   visibilityAlways: '始終顯示',
   visibilityAlwaysDesc: '所有非空內容都顯示翻譯按鈕，包括與目標語言相同的內容。',
+  forcePluginTranslation: '強制使用外掛翻譯',
+  forcePluginTranslationDesc:
+    '預設使用實例內建翻譯；開啟後即使實例提供翻譯也顯示 Transtodon 的貼文翻譯按鈕。個人簡介與 About 頁仍由外掛翻譯。',
   posAbove: '正文上方',
   posBelow: '正文下方',
   presentationMode: '譯文呈現',

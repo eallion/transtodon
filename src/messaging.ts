@@ -47,6 +47,7 @@ export interface ExtensionProtocol {
   listModels(): ModelPackMeta[];
   deleteModel(data: { pair: string }): void;
   getNodeInfo(data: { origin: string; refresh?: boolean }): InstanceInfo;
+  getInstanceTranslation(data: { origin: string }): boolean | null;
 }
 
 export interface EventsProtocol {

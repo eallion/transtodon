@@ -34,6 +34,9 @@ export const en: Record<MessageKey, string> = {
   visibilityAlways: 'Always show',
   visibilityAlwaysDesc:
     'Show the translate button on all non-empty content, including content already in the target language.',
+  forcePluginTranslation: 'Force plugin translation',
+  forcePluginTranslationDesc:
+    'Use the instance’s built-in translation by default. Turn on to show Transtodon’s post translate button even when the instance offers translation. Profile bios and About pages are still translated by the extension.',
   posAbove: 'Above post text',
   posBelow: 'Below post text',
   presentationMode: 'Translation display',

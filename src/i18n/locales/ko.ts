@@ -34,6 +34,9 @@ export const ko: Record<MessageKey, string> = {
   visibilityAlways: '항상 표시',
   visibilityAlwaysDesc:
     '대상 언어와 같은 콘텐츠를 포함해 비어 있지 않은 모든 콘텐츠에 번역 버튼을 표시합니다.',
+  forcePluginTranslation: '플러그인 번역 강제',
+  forcePluginTranslationDesc:
+    '기본적으로 인스턴스 내장 번역을 사용합니다. 켜면 인스턴스가 번역을 제공하더라도 Transtodon 게시물 번역 버튼을 표시합니다. 프로필 소개와 About 페이지는 계속 확장 프로그램이 번역합니다.',
   posAbove: '본문 위',
   posBelow: '본문 아래',
   presentationMode: '번역문 표시',

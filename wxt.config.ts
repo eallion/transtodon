@@ -60,6 +60,11 @@ export default defineConfig({
       default_title: 'Transtodon',
     },
   }),
+  zip: {
+    // AMO source zip should contain buildable sources, not generated release
+    // artifacts or archived mockups.
+    excludeSources: ['release/**', 'store/screenshots/mock/**'],
+  },
   hooks: {
     // Chrome hosts the local engines in an offscreen document; Firefox's
     // MV3 background event page hosts them directly, so the offscreen

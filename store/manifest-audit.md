@@ -1,6 +1,6 @@
-# Manifest 双平台校验记录（Transtodon 1.0.0）
+# Manifest 双平台校验记录（Transtodon 1.0.1）
 
-校验日期：2026-12-26。对象：`npm run build:chrome` / `npm run build:firefox` 产物
+校验日期：2026-12-27。对象：`npm run build:chrome` / `npm run build:firefox` 产物
 `.output/chrome-mv3/manifest.json` 与 `.output/firefox-mv3/manifest.json`
 （源头 `wxt.config.ts`）。方法：人工逐项核对两份 manifest 与产物文件；
 Firefox 包用 `npx web-ext lint --source-dir .output/firefox-mv3`（AMO 官方校验器）。
@@ -18,13 +18,13 @@ Firefox 包用 `npx web-ext lint --source-dir .output/firefox-mv3`（AMO 官方�
 | CSP                                   | `script-src 'self' 'wasm-unsafe-eval'; object-src 'self'`                                                                                                                              | 同左                                                                                                                                             |
 | 后台                                  | `background.service_worker`（`background.js`）                                                                                                                                         | `background.scripts`（`background.js`，event page）                                                                                              |
 | 本地引擎宿主                          | `offscreen.html` + offscreen document（Chrome Translator API + bergamot worker）                                                                                                       | background event page 直接创建 bergamot worker                                                                                                   |
-| 图标                                  | 16/32/48/128 PNG 齐全，与 `public/icons/` 一致（紫色渐变圆角方块 + 官方 Mastodon 大象头轮廓 + 中央 `文A` 翻译元素）                                                                    | 同左                                                                                                                                             |
+| 图标                                  | 16/32/48/128 PNG 齐全，与 `public/icons/` 一致（官方 Mastodon 应用图标同款紫色渐变全幅背景（`#6364FF → #563ACC`）+ 官方大象头轮廓 1:1 复刻 + 中央 `文A` 翻译元素）                     | 同左                                                                                                                                             |
 | `browser_specific_settings.gecko.id`  | 不含此键                                                                                                                                                                               | `transtodon@eallion.com`                                                                                                                         |
 | `gecko.strict_min_version`            | —                                                                                                                                                                                      | `142.0`（`data_collection_permissions` 在桌面 140+/Android 142+ 受支持）                                                                         |
 | `gecko.data_collection_permissions`   | —                                                                                                                                                                                      | `required: ["websiteContent", "authenticationInfo"]`（本地模式不传输；可选服务器/AI 模式发送到用户配置地址；API Key 本地存储并发送给配置的服务） |
 | 远程代码                              | 无；JS 与 `bergamot-translator-worker.wasm` 均在包内；运行时只从 `storage.googleapis.com` 下载 Mozilla 语言包数据                                                                      | 同左                                                                                                                                             |
 | WASM 分发                             | 产物根目录 `bergamot-translator-worker.wasm`（5,176,286 字节，SHA-256 `68eda6d8…06b023a`），与 `node_modules/@anylang/bergamot-wasm/build/` 一致                                       | 同左                                                                                                                                             |
-| 包体积                                | 约 7.15 MB（WASM 5.18 MB + JS/HTML/CSS/图标；Kumo 样式约 182 KB；10 种界面语言 options chunk 约 120 KB）                                                                               | 约 6.90 MB（不含 Chrome 专用 offscreen 入口与重复 WASM）                                                                                         |
+| 包体积                                | 约 7.16 MB（WASM 5.18 MB + JS/HTML/CSS/图标；Kumo 样式约 182 KB；10 种界面语言 options chunk 约 120 KB）                                                                               | 约 6.91 MB（不含 Chrome 专用 offscreen 入口与重复 WASM）                                                                                         |
 | 产物文件                              | `background.js`、`content-scripts/content.js`、`offscreen.html`、`options.html`、`popup.html`、`chunks/*`、`assets/bergamot-worker-*.js`、`bergamot-translator-worker.wasm`、`icons/*` | 同左但无 `offscreen.html` / `chunks/offscreen-*.js`                                                                                              |
 
 ## web-ext lint 结果（Firefox 包）
@@ -46,6 +46,7 @@ errors: 0, warnings: 13, notices: 0
 - Chrome Web Store 无公开离线校验器；已人工核对：MV3、service worker、无远程代码、权限最小化、无未识别键（`browser_specific_settings` 已剔除）、图标 128 齐全、描述长度合规。
 - 已在 Playwright Chromium 1260 中真实加载 `.output/chrome-mv3`（测试副本仅补 `host_permissions` 以便自动化授权）：offscreen document 创建成功，bergamot worker 从扩展根目录加载 `bergamot-translator-worker.wasm` 并完成翻译；真实鼠标点击不触发 Mastodon 导航；React 19 + Kumo 选项页/弹窗交互正常，`ja → zh-CN` 经英语中转一次下载 `ja-en` + `en-zh` 两个语言包。
 - 个人简介/About 页真实页面 E2E：Mastodon（mastodon.social）、Misskey（misskey.io）、Pixelfed（pixelfed.social）、Akkoma/Pleroma（pleroma.envs.net）、PeerTube（peertube.tv）、WriteFreely（read.write.as）、Friendica（libranet.de）、NodeBB（community.nodebb.org）、Lemmy（lemmy.dbzer0.com）均注入对应样式按钮并完成翻译；NodeBB/Lemmy `/about` 404 不注入；「始终显示」、内容范围开关、双语 About/简介与 9 种按钮计算样式已验证。
+- 实例自带翻译检测：`mastodon.social/@Mastodon`（Mastodon 5.0.4，`configuration.translation.enabled=true`）默认不注入帖子插件按钮，个人简介仍由插件翻译；`hachyderm.io/explore` 默认 0 个插件帖子按钮，开启 `forcePluginTranslation` 后注入 2 个；`e5n.cc`（`configuration.translation.enabled=false`）默认注入插件按钮；Chrome 商店截图已改用 `mastodon.social/@Mastodon` 官方账号页面。
 - 本机品牌版 Chrome 159 无法通过命令行加载未打包扩展（Chrome 137+ 限制），且 `Translator.create()` 在本环境挂起；真实 Chrome 的「加载已解压的扩展程序」与原生权限弹窗需人工确认一次。
 
 ## Firefox 侧说明

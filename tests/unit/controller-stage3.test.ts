@@ -39,6 +39,7 @@ function settings(patch: Partial<Settings> = {}): Settings {
     uiLanguage: 'zh-CN',
     targetLanguage: 'zh-CN',
     presentationMode: 'replace',
+    forcePluginTranslation: true,
     ...patch,
   };
 }

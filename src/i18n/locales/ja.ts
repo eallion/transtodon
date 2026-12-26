@@ -34,6 +34,9 @@ export const ja: Record<MessageKey, string> = {
   visibilityAlways: '常に表示',
   visibilityAlwaysDesc:
     'ターゲット言語と同じ内容も含め、すべての空でないコンテンツに翻訳ボタンを表示します。',
+  forcePluginTranslation: 'プラグイン翻訳を強制',
+  forcePluginTranslationDesc:
+    '既定ではインスタンス内蔵の翻訳を使用します。オンにすると、インスタンスが翻訳を提供していても Transtodon の投稿翻訳ボタンを表示します。プロフィールと About ページは引き続き拡張機能が翻訳します。',
   posAbove: '本文の上',
   posBelow: '本文の下',
   presentationMode: '訳文の表示',

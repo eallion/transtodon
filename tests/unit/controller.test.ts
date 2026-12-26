@@ -38,6 +38,7 @@ function settings(patch: Partial<Settings> = {}): Settings {
     uiLanguage: 'zh-CN',
     targetLanguage: 'zh-CN',
     presentationMode: 'replace',
+    forcePluginTranslation: true,
     ...patch,
   };
 }
@@ -56,7 +57,29 @@ describe('content controller on mastodon v5 fixture', () => {
     document.body.innerHTML = '';
   });
 
-  it('leaves the official button untouched, skips same-language post, inserts for others', () => {
+  it('uses the instance translation by default when an official button is present', () => {
+    const controller = startContentController({
+      document,
+      settings: settings({ forcePluginTranslation: false }),
+      engine: fakeEngine(),
+    });
+    expect(ourButtons()).toHaveLength(0);
+    const official = [...document.querySelectorAll('button')].find(
+      (b) => b.textContent === 'Translate',
+    ) as HTMLElement;
+    expect(official.style.display).toBe('');
+    expect(official.hasAttribute('data-mt-hidden-official')).toBe(false);
+
+    // Turning on force-plugin injects our buttons; turning it off removes them.
+    controller.updateSettings(settings({ forcePluginTranslation: true }));
+    expect(ourButtons()).toHaveLength(2);
+    controller.updateSettings(settings({ forcePluginTranslation: false }));
+    expect(ourButtons()).toHaveLength(0);
+    expect(official.style.display).toBe('');
+    controller.destroy();
+  });
+
+  it('force plugin: leaves the official button untouched, skips same-language post, inserts for others', () => {
     const controller = startContentController({
       document,
       settings: settings(),
@@ -72,6 +95,35 @@ describe('content controller on mastodon v5 fixture', () => {
     controller.destroy();
     expect(ourButtons()).toHaveLength(0);
     expect(official.style.display).toBe('');
+  });
+
+  it('skips plugin buttons when the instance API reports built-in translation', () => {
+    loadFixtureIntoBody('mastodon-v4-real.html');
+    const controller = startContentController({
+      document,
+      settings: settings({ forcePluginTranslation: false }),
+      engine: fakeEngine(),
+    });
+    expect(ourButtons()).toHaveLength(1);
+
+    controller.updateInstanceTranslation(true);
+    expect(ourButtons()).toHaveLength(0);
+
+    controller.updateSettings(settings({ forcePluginTranslation: true }));
+    expect(ourButtons()).toHaveLength(1);
+    controller.destroy();
+  });
+
+  it('does not let a false API result override a detected official button', () => {
+    const controller = startContentController({
+      document,
+      settings: settings({ forcePluginTranslation: false }),
+      engine: fakeEngine(),
+    });
+    expect(ourButtons()).toHaveLength(0);
+    controller.updateInstanceTranslation(false);
+    expect(ourButtons()).toHaveLength(0);
+    controller.destroy();
   });
 
   it('force-show mode shows buttons for same-language posts and reports already translated', async () => {

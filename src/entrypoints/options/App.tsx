@@ -5,6 +5,7 @@ import { Checkbox } from '@cloudflare/kumo/components/checkbox';
 import { LayerCard } from '@cloudflare/kumo/components/layer-card';
 import { Radio } from '@cloudflare/kumo/components/radio';
 import { Select } from '@cloudflare/kumo/components/select';
+import { Switch } from '@cloudflare/kumo/components/switch';
 import {
   Globe,
   Info,
@@ -246,6 +247,23 @@ export function App() {
                     />
                   ))}
                 </Radio.Group>
+              </LayerCard>
+
+              <LayerCard className="card">
+                <div className="setting-row">
+                  <div className="setting-row-text">
+                    <label className="setting-label" htmlFor="force-plugin-translation">
+                      {t(locale, 'forcePluginTranslation')}
+                    </label>
+                    <p className="hint">{t(locale, 'forcePluginTranslationDesc')}</p>
+                  </div>
+                  <Switch
+                    id="force-plugin-translation"
+                    aria-label={t(locale, 'forcePluginTranslation')}
+                    checked={settings.forcePluginTranslation}
+                    onCheckedChange={(checked) => void update({ forcePluginTranslation: checked })}
+                  />
+                </div>
               </LayerCard>
 
               <LayerCard className="card">

@@ -33,10 +33,13 @@ Bundled runtime components:
   License: MIT
   Source: https://github.com/mui/base-ui
 
-- Mastodon elephant head silhouette (extension icon, from Mastodon's official
-  press kit; the central `m` is replaced by a `文A` translation mark)
-  Artist: Jin Nguyen / Mastodon gGmbH
-  Source: https://github.com/mastodon/mastodon (press kit)
+- Mastodon official app icon background (extension icon: full-bleed purple
+  gradient #6364FF -> #563ACC and white elephant-head silhouette with its
+  subtle drop shadow, replicated 1:1 from Mastodon's official app icon; the
+  central `m` is replaced by a `文A` translation mark)
+  Artist: Mastodon gGmbH / Mastodon contributors
+  Source: https://github.com/mastodon/mastodon/blob/main/app/javascript/images/app-icon.svg
+  Brand guidelines: https://joinmastodon.org/branding
   Trademark: Mastodon name and logo are trademarks of Mastodon gGmbH.
 
 - @webext-core/messaging 4.x

@@ -34,6 +34,9 @@ export const de: Record<MessageKey, string> = {
   visibilityAlways: 'Immer anzeigen',
   visibilityAlwaysDesc:
     'Zeigt den Übersetzen-Button bei allen nicht leeren Inhalten, auch wenn sie bereits in der Zielsprache sind.',
+  forcePluginTranslation: 'Plugin-Übersetzung erzwingen',
+  forcePluginTranslationDesc:
+    'Standardmäßig wird die integrierte Übersetzung der Instanz verwendet. Aktivieren, um die Transtodon-Schaltfläche für Beiträge auch dann anzuzeigen, wenn die Instanz eine Übersetzung anbietet. Profilbeschreibungen und About-Seiten werden weiterhin von der Erweiterung übersetzt.',
   posAbove: 'Über dem Text',
   posBelow: 'Unter dem Text',
   presentationMode: 'Übersetzungsanzeige',

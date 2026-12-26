@@ -93,6 +93,12 @@ export default defineContentScript({
 
       const controller = startContentController({ document, settings, engine });
       const pageController = startPageContentController({ document, settings, engine });
+      void extensionMessaging
+        .sendMessage('getInstanceTranslation', { origin: location.origin })
+        .then((enabled) => {
+          if (typeof enabled === 'boolean') controller.updateInstanceTranslation(enabled);
+        })
+        .catch(() => undefined);
       settingsStore.onSettingsChanged((next) => {
         uiLanguage = next.uiLanguage;
         controller.updateSettings(next);

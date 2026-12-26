@@ -24,6 +24,7 @@ import {
   resolveTargetLanguage,
   sameLanguage,
 } from '../utils/language';
+import { fetchInstanceTranslation } from '../utils/instance-translation';
 import { fetchNodeInfo } from '../utils/nodeinfo';
 import { matchPatternForOrigin } from '../utils/site';
 import { createDefaultTranslationCache } from '../utils/wxt-cache';
@@ -31,6 +32,8 @@ import { createDefaultTranslationCache } from '../utils/wxt-cache';
 const SCRIPT_ID = 'transtodon-content';
 const MODEL_HOST_ORIGIN = 'https://storage.googleapis.com';
 const NODEINFO_TTL_MS = 24 * 60 * 60 * 1000;
+const INSTANCE_TRANSLATION_TTL_MS = 24 * 60 * 60 * 1000;
+const INSTANCE_TRANSLATION_FAILURE_TTL_MS = 5 * 60 * 1000;
 
 let lastRegisteredKey: string | null = null;
 let registrationQueue: Promise<void> = Promise.resolve();
@@ -88,6 +91,10 @@ async function hasModelHostPermission(): Promise<boolean> {
 export default defineBackground(() => {
   const cache = createDefaultTranslationCache();
   const progressTabs = new Map<string, number>();
+  const instanceTranslationCache = new Map<
+    string,
+    { enabled: boolean | null; checkedAt: number }
+  >();
   let localHost: LocalHost | null = null;
 
   function getLocalHost(): LocalHost {
@@ -280,6 +287,17 @@ export default defineBackground(() => {
       instances: { [data.origin]: info },
     });
     return info;
+  });
+
+  extensionMessaging.onMessage('getInstanceTranslation', async ({ data }) => {
+    const origin = data.origin.replace(/\/+$/, '');
+    const cached = instanceTranslationCache.get(origin);
+    const ttl =
+      cached?.enabled === null ? INSTANCE_TRANSLATION_FAILURE_TTL_MS : INSTANCE_TRANSLATION_TTL_MS;
+    if (cached && Date.now() - cached.checkedAt < ttl) return cached.enabled;
+    const enabled = await fetchInstanceTranslation(origin);
+    instanceTranslationCache.set(origin, { enabled, checkedAt: Date.now() });
+    return enabled;
   });
 
   eventsMessaging.onMessage('localProgress', ({ data }) => {
