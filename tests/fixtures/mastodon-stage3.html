@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  Synthetic Mastodon-like fixture for stage 3 features: CW spoiler
+  (aria-expanded toggle), poll (radio labels), media alt text, and
+  inline mention/hashtag/URL/custom-emoji nodes that must survive
+  translation via placeholders.
+  NOT captured from a real instance; class names are deliberately
+  generic and adapters must not rely on them (README 待确认).
+-->
+<html lang="en">
+  <body>
+    <main>
+      <article>
+        <header>
+          <a href="/@alice"><span>Alice</span> <span>@alice@example.com</span></a>
+          <a href="/@alice/112233445566778820"><time datetime="2026-12-20T10:00:00Z">2h</time></a>
+        </header>
+        <div>
+          <span>Food photo inside</span>
+          <button type="button" aria-expanded="true">Show less</button>
+        </div>
+        <div lang="en">
+          <p>
+            Lunch with <a href="/@bob" translate="no">@bob</a> was great
+            <a href="/tags/food">#food</a> see
+            <a href="https://example.com/menu">example.com/menu</a>
+            <img src="/emoji/blobcat.png" alt=":blobcat:" /> yummy
+          </p>
+        </div>
+        <form>
+          <label><input type="radio" name="poll-1" /> Pizza</label>
+          <label><input type="radio" name="poll-1" /> Sushi</label>
+        </form>
+        <figure>
+          <img src="/media/lunch.jpg" alt="A bowl of ramen on a wooden table" />
+        </figure>
+        <footer>
+          <button type="button" aria-label="Reply">↩</button>
+          <button type="button" aria-label="Boost">⇄</button>
+          <button type="button" aria-label="Favourite">★</button>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  Synthetic Misskey / Sharkey-like fixture (stage 6).
+  NOT captured from a real instance: notes are plain divs, timestamp
+  permalinks use the /notes/<id> URL shape, body has no lang attribute,
+  CW is a details/summary spoiler. Class names are deliberately
+  generic; adapters must not rely on them. Verify against a real
+  Misskey/Sharkey DOM capture (README 待确认).
+-->
+<html lang="ja">
+  <body>
+    <main>
+      <div>
+        <div>
+          <a href="/@alice"><span>Alice</span> <span>@alice@misskey.example</span></a>
+          <a href="/notes/9aBcDeFgHi"><time datetime="2026-12-20T10:00:00Z">2h</time></a>
+        </div>
+        <details>
+          <summary>ネタバレ注意</summary>
+          <div>
+            <p>これはミスキーからの投稿です。翻訳してください。</p>
+          </div>
+        </details>
+        <div>
+          <button type="button" aria-label="Reply">↩</button>
+          <button type="button" aria-label="Renote">⇄</button>
+          <button type="button" aria-label="Reaction">＋</button>
+        </div>
+      </div>
+
+      <div>
+        <div>
+          <a href="/@bob"><span>Bob</span> <span>@bob@misskey.example</span></a>
+          <a href="/notes/8jKlMnOpQr"><time datetime="2026-12-20T11:00:00Z">1h</time></a>
+        </div>
+        <div>
+          <p>Second note without a content warning here.</p>
+        </div>
+        <div>
+          <button type="button" aria-label="Reply">↩</button>
+          <button type="button" aria-label="Renote">⇄</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

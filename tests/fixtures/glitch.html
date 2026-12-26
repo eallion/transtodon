@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  Synthetic Glitch-soc-like fixture (stage 6).
+  NOT captured from a real instance: Mastodon-shaped article DOM plus a
+  local-only visibility marker (aria-label), the Glitch fingerprint the
+  adapter looks for. Class names are deliberately generic; adapters
+  must not rely on them. Verify against a real Glitch-soc DOM capture
+  (README 待确认).
+-->
+<html lang="en">
+  <body>
+    <main>
+      <article>
+        <header>
+          <a href="/@alice"><span>Alice</span> <span>@alice@glitch.example</span></a>
+          <span aria-label="Local-only" title="Local-only">🏠</span>
+          <a href="/@alice/112233445566778811"><time datetime="2026-12-20T10:00:00Z">2h</time></a>
+        </header>
+        <div lang="en">
+          <p>A local-only post from the glitchy interface.</p>
+        </div>
+        <footer>
+          <button type="button" aria-label="Reply">↩</button>
+          <button type="button" aria-label="Boost">⇄</button>
+          <button type="button" aria-label="Favourite">★</button>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  Synthetic Mastodon v5-like fixture (stage 2).
+  NOT captured from a real instance: structure is simulated from PLAN §3
+  stage 2 description — official translate button ABOVE the body,
+  CSS-Modules-style hashed class names that adapters must not rely on.
+  Replace/verify against a real mastodon.social DOM capture (README 待确认).
+-->
+<html lang="zh-CN">
+  <body>
+    <main>
+      <article class="_x9f2 _a1b2">
+        <header class="_h77">
+          <a href="/@alice"><span>Alice</span> <span>@alice@example.com</span></a>
+          <a href="/@alice/112233445566778899"><time datetime="2026-12-20T10:00:00Z">2h</time></a>
+        </header>
+        <div class="_t3k"><button type="button" class="_b8q">Translate</button></div>
+        <div class="_c4m" lang="en">
+          <p>Hello world, this is a test post.</p>
+          <p>Second paragraph here.</p>
+        </div>
+        <footer class="_f1">
+          <button type="button" aria-label="Reply">↩</button>
+          <button type="button" aria-label="Boost">⇄</button>
+          <button type="button" aria-label="Favourite">★</button>
+        </footer>
+      </article>
+
+      <article class="_x9f2 _a1b2">
+        <header class="_h77">
+          <a href="/@bob"><span>Bob</span> <span>@bob@example.com</span></a>
+          <a href="/@bob/112233445566778900"><time datetime="2026-12-20T11:00:00Z">1h</time></a>
+        </header>
+        <div class="_c4m" lang="zh-CN">
+          <p>这是一条中文嘟文，不应出现翻译按钮。</p>
+        </div>
+        <footer class="_f1">
+          <button type="button" aria-label="Reply">↩</button>
+        </footer>
+      </article>
+
+      <article class="_x9f2 _a1b2">
+        <header class="_h77">
+          <a href="/@carol"><span>Carol</span> <span>@carol@example.com</span></a>
+          <a href="/@carol/112233445566778901"><time datetime="2026-12-20T12:00:00Z">30m</time></a>
+        </header>
+        <div class="_c4m" lang="ja">
+          <p>こんにちは、世界。</p>
+        </div>
+        <footer class="_f1">
+          <button type="button" aria-label="Reply">↩</button>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

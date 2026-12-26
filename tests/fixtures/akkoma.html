@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  Synthetic Akkoma / Pleroma-FE-like fixture (stage 6).
+  NOT captured from a real instance: posts are plain divs (no article),
+  timestamp permalinks use the /notice/<id> URL shape, and the body has
+  no lang attribute. Class names are deliberately generic; adapters
+  must not rely on them. Verify against a real Akkoma/Pleroma DOM
+  capture (README 待确认).
+-->
+<html lang="en">
+  <body>
+    <main>
+      <div>
+        <div>
+          <a href="/users/alice"><span>Alice</span> <span>@alice@akkoma.example</span></a>
+          <a href="/notice/A1b2C3d4E5"><time datetime="2026-12-20T10:00:00Z">2h</time></a>
+        </div>
+        <div>
+          <p>Hello from Pleroma-FE, this post has no language marker.</p>
+        </div>
+        <div>
+          <button type="button" aria-label="Reply">↩</button>
+          <button type="button" aria-label="Repeat">⇄</button>
+          <button type="button" aria-label="Favourite">★</button>
+        </div>
+      </div>
+
+      <div>
+        <div>
+          <a href="/users/bob"><span>Bob</span> <span>@bob@akkoma.example</span></a>
+          <a href="/notice/F6g7H8i9J0"><time datetime="2026-12-20T11:00:00Z">1h</time></a>
+        </div>
+        <div lang="fr">
+          <p>Bonjour le monde, ceci est un message en français.</p>
+        </div>
+        <div>
+          <button type="button" aria-label="Reply">↩</button>
+          <button type="button" aria-label="Repeat">⇄</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

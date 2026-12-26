@@ -1,0 +1,67 @@
+Transtodon third-party notices
+==============================
+
+Transtodon itself is licensed under the MIT License (see LICENSE in the
+source repository).
+
+Bundled runtime components:
+
+- @anylang/bergamot-wasm 1.0.0 (Mozilla Bergamot / Firefox Translations
+  compiled to WebAssembly)
+  License: Mozilla Public License 2.0 (MPL-2.0)
+  Source: https://github.com/translate-tools/core (packages/bergamot-wasm)
+  License text: licenses/bergamot-wasm-MPL-2.0.txt
+
+- React 19.x / React DOM 19.x
+  License: MIT
+  Source: https://github.com/facebook/react
+
+- @cloudflare/kumo 2.x (options/popup UI components)
+  License: MIT
+  Source: https://github.com/cloudflare/kumo
+
+- @phosphor-icons/react 2.x (UI icons)
+  License: MIT
+  Source: https://github.com/phosphor-icons/react
+
+- simple-icons 16.x (GitHub and Mastodon brand icons on the About page)
+  License: CC0-1.0
+  Source: https://github.com/simple-icons/simple-icons
+  Brand names and logos are trademarks of their respective owners.
+
+- @base-ui/react 1.x (UI primitives used by Kumo)
+  License: MIT
+  Source: https://github.com/mui/base-ui
+
+- Mastodon elephant head silhouette (extension icon, from Mastodon's official
+  press kit; the central `m` is replaced by a `文A` translation mark)
+  Artist: Jin Nguyen / Mastodon gGmbH
+  Source: https://github.com/mastodon/mastodon (press kit)
+  Trademark: Mastodon name and logo are trademarks of Mastodon gGmbH.
+
+- @webext-core/messaging 4.x
+  License: MIT
+  Source: https://github.com/aklinker1/webext-core
+
+- franc 6.x
+  License: MIT
+  Source: https://github.com/wooorm/franc
+
+- lru-cache 11.x
+  License: ISC
+  Source: https://github.com/isaacs/node-lru-cache
+
+Build-time components (not distributed as runtime code):
+
+- WXT 0.21.x (MIT)
+- Vite (MIT)
+- TypeScript (Apache-2.0)
+- ESLint (MIT)
+- Prettier (MIT)
+- Vitest (MIT)
+- happy-dom (MIT)
+
+Mozilla language packs (models.json and model/vocabulary/shortlist files)
+are not bundled with the extension. They are downloaded from Mozilla's
+official storage only after the user confirms, and are subject to their
+respective licenses and terms.

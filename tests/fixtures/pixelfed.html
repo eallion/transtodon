@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Synthetic Pixelfed-like fixture (stage 6).
+  NOT captured from a real instance: image-first article, timestamp
+  permalink uses the /p/<user>/<id> URL shape, caption text plus image
+  alt text are the translatable parts. Class names are deliberately
+  generic; adapters must not rely on them. Verify against a real
+  Pixelfed DOM capture (README 待确认).
+-->
+<html lang="en">
+  <body>
+    <main>
+      <article>
+        <header>
+          <a href="/alice"><img src="/avatars/alice.png" alt="alice" /> <span>alice</span></a>
+          <a href="/p/alice/445566778899001122"><time datetime="2026-12-20T10:00:00Z">2h</time></a>
+        </header>
+        <figure>
+          <img src="/media/sunset.jpg" alt="A red sunset over the harbour" />
+        </figure>
+        <div lang="en">
+          <p>Sunset at the harbour tonight, no filter needed.</p>
+        </div>
+        <footer>
+          <button type="button" aria-label="Like">♥</button>
+          <button type="button" aria-label="Comment">💬</button>
+          <button type="button" aria-label="Share">⇄</button>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

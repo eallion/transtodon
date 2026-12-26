@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 320px;
+  background: var(--color-kumo-canvas);
+  color: var(--text-color-kumo-default);
+  font:
+    14px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+#app {
+  isolation: isolate;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.popup-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.popup-header h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.popup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-kumo-line);
+  border-radius: 10px;
+  background: var(--color-kumo-base);
+}
+
+.popup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.popup-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.popup-label {
+  font-weight: 500;
+}
+
+.popup-host {
+  color: var(--text-color-kumo-subtle);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.popup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.popup [data-kumo-component='Select'] {
+  width: 100%;
+}
+
+.popup-note {
+  margin: 0;
+  color: var(--text-color-kumo-subtle);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.popup-notice {
+  margin: 0;
+  color: var(--color-kumo-danger);
+  font-size: 12px;
+}
