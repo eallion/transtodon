@@ -9,6 +9,13 @@
 
 当前版本：`1.0.1`（2026-12-27）。商店上架材料见 [`store/`](store/README.md)。
 
+## 安装
+
+[![Get it on Chrome Web Store](https://img.shields.io/badge/Get%20it%20on-Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/transtodon/afaedlmobknlablolmeiphehdbepjoih)
+[![Get it on Firefox Add-ons](https://img.shields.io/badge/Get%20it%20on-Firefox%20Add--ons-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/zh-CN/firefox/addon/transtodon/)
+
+也可以从源码构建并在本地加载，见[本地加载测试](#本地加载测试)。
+
 ## 功能
 
 - 在帖子正文下方（默认，选项左侧）或正文上方（选项右侧）注入「翻译」按钮；默认替换原文，可切换为双语对照（原文下方追加译文）；Mastodon 官方翻译按钮保持原样共存。
