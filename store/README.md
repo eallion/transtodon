@@ -11,6 +11,7 @@
 | `chrome-listing.md`  | Chrome Web Store 详细说明与核对清单：字段速查、中英简短/详细描述、单一用途、权限逐条说明、数据使用声明、审核备注、提交步骤                                              |
 | `firefox-listing.md` | AMO 单一文案来源：字段速查、中英摘要/描述、数据收集声明、权限说明、审核备注、源码包提交说明、提交步骤与核对清单                                                         |
 | `../PRIVACY.md`      | 双语隐私政策 Markdown（仓库根；公开仓库后链接 `https://github.com/eallion/transtodon/blob/main/PRIVACY.md`）                                                            |
+| `badges/`            | README 安装区使用的商店徽章图片：`chrome-web-store.png`、`firefox-addons.svg`                                                                                        |
 | `screenshots/`       | 真实截图 1280×800 ×4（`real-*.png`）；旧示意图归档在 `screenshots/mock/`，不可上传                                                                                      |
 | `manifest-audit.md`  | 双平台 manifest 与 linter 校验记录（权限最小化/gecko id/data_collection/CSP/包体积）                                                                                    |
 

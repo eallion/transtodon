@@ -1,3 +1,6 @@
+# 本地规划（保留 .agents/）
+PLAN.md
+
 node_modules/
 .output/
 .wxt/

@@ -11,8 +11,8 @@
 
 ## 安装
 
-[![Get it on Chrome Web Store](https://img.shields.io/badge/Get%20it%20on-Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/transtodon/afaedlmobknlablolmeiphehdbepjoih)
-[![Get it on Firefox Add-ons](https://img.shields.io/badge/Get%20it%20on-Firefox%20Add--ons-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/zh-CN/firefox/addon/transtodon/)
+[![Get it on Chrome Web Store](store/badges/chrome-web-store.png)](https://chromewebstore.google.com/detail/transtodon/afaedlmobknlablolmeiphehdbepjoih)
+[![Get it on Firefox Add-ons](store/badges/firefox-addons.svg)](https://addons.mozilla.org/zh-CN/firefox/addon/transtodon/)
 
 也可以从源码构建并在本地加载，见[本地加载测试](#本地加载测试)。
 
